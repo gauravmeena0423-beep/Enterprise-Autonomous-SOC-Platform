@@ -1,0 +1,33 @@
+---
+# ==============================================================================
+# ROLE: sysmon_deploy — Windows Sysmon Advanced Telemetry (§04)
+# ==============================================================================
+- name: Verify Sysmon binary exists on endpoint
+  win_stat:
+    path: C:\Windows\Sysmon.exe
+  register: sysmon_bin
+
+- name: Deploy SwiftOnSecurity / SOC Custom Sysmon XML Configuration
+  win_copy:
+    dest: C:\Windows\sysmon_soc_config.xml
+    content: |
+      <Sysmon schemaversion="4.90">
+        <EventFiltering>
+          <!-- Log all process creations (§04) -->
+          <RuleGroup name="" groupRelation="or">
+            <ProcessCreate onmatch="exclude"/>
+          </RuleGroup>
+          <!-- Log network connections from non-standard binaries -->
+          <RuleGroup name="" groupRelation="or">
+            <NetworkConnect onmatch="include">
+              <Image condition="end with">powershell.exe</Image>
+              <Image condition="end with">cmd.exe</Image>
+              <Image condition="end with">wscript.exe</Image>
+            </NetworkConnect>
+          </RuleGroup>
+        </EventFiltering>
+      </Sysmon>
+
+- name: Restart Sysmon service with new SOC configuration
+  win_command: C:\Windows\Sysmon.exe -c C:\Windows\sysmon_soc_config.xml
+  when: sysmon_bin.stat.exists

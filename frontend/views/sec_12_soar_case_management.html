@@ -1,0 +1,66 @@
+<!-- ==============================================================================
+     SECTION 12 VIEW: SOAR & CASE MANAGEMENT (SHUFFLE & THEHIVE)
+     ==============================================================================
+     Decoupled UI view template for sub-15 second automated SLA containment.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-purple" style="margin-bottom: 8px;">Section 12 / Phase 08</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">SOAR & Incident Case Management</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Automated orchestration workflows interfacing with pfSense firewall aliases and Wazuh active response.
+    </p>
+</div>
+
+<!-- SOAR Containment Command Box -->
+<div class="card" style="border-color: var(--accent-purple);">
+    <div class="card-header">
+        <h3>🤖 Playbook PB-01: Automated Sub-15s Containment SLA</h3>
+        <span class="badge badge-green">Target SLA: &lt; 15.0s</span>
+    </div>
+    <div class="grid-2" style="margin-bottom: 16px;">
+        <div class="form-group">
+            <label>Target Attacker IP Address (to ban on pfSense VM-01)</label>
+            <input type="text" id="soar-target-ip" class="form-control" value="185.220.101.45">
+        </div>
+        <div class="form-group">
+            <label>TheHive Incident Case ID (to assign ticket status)</label>
+            <input type="text" id="soar-case-id" class="form-control" value="CASE-2026-0042">
+        </div>
+    </div>
+    <button id="soar-execute-btn" class="btn btn-red" style="width: 100%; padding: 14px; font-size: 1rem;" onclick="Section12Controller.runContainment()">
+        🚨 EXECUTE AUTOMATED CONTAINMENT PLAYBOOK (BAN ON FIREWALL & QUARANTINE)
+    </button>
+</div>
+
+<!-- Execution SLA Trace Results -->
+<div id="soar-results-container" style="display: none;">
+    <div class="alert-banner" style="border-left-color: var(--accent-green); background: linear-gradient(90deg, rgba(0, 232, 122, 0.15) 0%, rgba(20, 29, 46, 0.8) 100%);">
+        <div>
+            <div id="soar-sla-title" class="title" style="color: var(--accent-green);">✅ CONTAINMENT SLA ACHIEVED IN 1.42 SECONDS!</div>
+            <div id="soar-sla-sub" style="font-size: 0.85rem; color: #fff; margin-top: 4px;">Playbook PB-01 executed 4 asynchronous actions across VM-01, VM-02, and VM-03.</div>
+        </div>
+        <span class="badge badge-green" style="font-size: 0.9rem; padding: 8px 14px;">SLA COMPLIANT</span>
+    </div>
+
+    <!-- Actions Trace Table -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📋 Orchestration Execution Trace Log</h3>
+            <span id="soar-exec-id" class="badge badge-cyan">EXEC-9A8B7C6D</span>
+        </div>
+        <table class="soc-table">
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Target Node</th>
+                    <th>Automated Action Executed</th>
+                    <th>Result Status</th>
+                </tr>
+            </thead>
+            <tbody id="soar-actions-tbody">
+                <!-- Dynamically populated by JS -->
+            </tbody>
+        </table>
+    </div>
+</div>

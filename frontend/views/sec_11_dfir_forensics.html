@@ -1,0 +1,98 @@
+<!-- ==============================================================================
+     SECTION 11 VIEW: DIGITAL FORENSICS & INCIDENT RESPONSE (DFIR)
+     ==============================================================================
+     Memory triage board, file hash analyzer, and quarantine evidence vault.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-purple" style="margin-bottom: 8px;">Section 11 / Phase 06</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Digital Forensics &amp; Incident Response (DFIR) Vault</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Live memory acquisition (LiME/Volatility), forensic disk triage, chain-of-custody tracking, and malware analysis.
+    </p>
+</div>
+
+<!-- 3-Column DFIR Storage Metrics -->
+<div class="grid-3" style="margin-bottom: 20px;">
+    <div class="card">
+        <div class="card-header">
+            <h3>📦 Forensic Evidence Vault</h3>
+            <span class="badge badge-cyan">SHA-256 Sealed</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">SECURED ARTIFACT PACKAGES</div>
+            <div class="num cyan">42 Cases</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">All quarantined samples encrypted with AES-256 and stored with cryptographic chain-of-custody logs.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>🧠 Memory Analysis (Volatility 3)</h3>
+            <span class="badge badge-green">Ready</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">LIVE MEMORY DUMPS ANALYZED</div>
+            <div class="num green">14 Dumps</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Automatic extraction of process trees, injected DLLs, and kernel rootkits from VM-03 honeypot RAM.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>🔬 YARA Threat Hunting</h3>
+            <span class="badge badge-red">Active Scans</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">WEBSHELL MATCHES DETECTED</div>
+            <div class="num red">7 Files</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Custom YARA rules scanned across filesystem snapshots immediately upon Wazuh Level 14 alert triggers.</p>
+    </div>
+</div>
+
+<!-- Quarantined Evidence Register -->
+<div class="card">
+    <div class="card-header">
+        <h3>📋 Cryptographic Chain of Custody &amp; Quarantined Artifacts</h3>
+        <button class="btn btn-red" onclick="alert('Initiating live LiME RAM dump on target node VM-03...')">🚨 Acquire Live Memory Dump</button>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>Case ID</th>
+                <th>Artifact Filename</th>
+                <th>Source Host / VM</th>
+                <th>SHA-256 Hash Checksum</th>
+                <th>YARA Verdict</th>
+                <th>Forensic Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="font-weight: 600; color: var(--accent-cyan);">CASE-2026-0042</td>
+                <td><code>shell_obfuscated.php</code></td>
+                <td>VM-03 (Apache Web)</td>
+                <td style="font-family: monospace; font-size: 0.78rem; color: var(--text-muted);">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</td>
+                <td><span class="badge badge-red">PHP Webshell Eval</span></td>
+                <td><span class="badge badge-green">SEALED IN VAULT</span></td>
+            </tr>
+            <tr>
+                <td style="font-weight: 600; color: var(--accent-cyan);">CASE-2026-0039</td>
+                <td><code>mem_dump_vm03_2210.raw</code></td>
+                <td>VM-03 (RAM Image)</td>
+                <td style="font-family: monospace; font-size: 0.78rem; color: var(--text-muted);">a8e32cf3ff154d6d9d4fcffd195653d314159265358979323846264338327950</td>
+                <td><span class="badge badge-purple">Injected Code Page</span></td>
+                <td><span class="badge badge-green">SEALED IN VAULT</span></td>
+            </tr>
+            <tr>
+                <td style="font-weight: 600; color: var(--accent-cyan);">CASE-2026-0035</td>
+                <td><code>powershell_payload.ps1</code></td>
+                <td>VM-02 (Temp Dir)</td>
+                <td style="font-family: monospace; font-size: 0.78rem; color: var(--text-muted);">f1d2d2f924e986ac86fdf7b36c94bcdf32beec15, etc.</td>
+                <td><span class="badge badge-orange">Obfuscated Command</span></td>
+                <td><span class="badge badge-green">SEALED IN VAULT</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

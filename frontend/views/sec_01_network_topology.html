@@ -1,0 +1,113 @@
+<!-- ==============================================================================
+     SECTION 01 VIEW: ENTERPRISE NETWORK TOPOLOGY & VM ROUTING
+     ==============================================================================
+     Interactive 3-VM architecture map showing pfSense, Wazuh, T-Pot, and Host.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-cyan" style="margin-bottom: 8px;">Section 01 / Phase 01</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">3-VM Cluster Network Topology &amp; Segmentation</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Real-time network map and interface routing between physical Windows Host and VirtualBox VMs.
+    </p>
+</div>
+
+<!-- Interactive Architecture Map Card -->
+<div class="card" style="border-color: var(--accent-cyan);">
+    <div class="card-header">
+        <h3>🌐 Enterprise VirtualBox Network Fabric (`intnet-soc` &amp; Host-Only)</h3>
+        <button class="btn btn-cyan" onclick="Section01Controller.pingAllNodes()">⚡ Ping All Cluster Nodes</button>
+    </div>
+    
+    <div class="grid-4" style="margin-top: 16px;">
+        <!-- Host Node -->
+        <div class="stat-box" style="border: 2px solid #314368; background: #111a2e;">
+            <span class="badge badge-cyan" style="margin-bottom: 8px;">Physical Host</span>
+            <h4 style="color: #fff; font-size: 1rem;">Windows 11 Laptop</h4>
+            <p style="font-family: monospace; color: var(--accent-cyan); font-size: 0.85rem; margin: 6px 0;">192.168.56.1</p>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Python Flask REST API &amp; UI</div>
+            <div id="status-host" class="badge badge-green" style="margin-top: 10px;">ONLINE (0.1ms)</div>
+        </div>
+
+        <!-- VM-01 Node -->
+        <div class="stat-box" style="border: 2px solid var(--accent-green); background: #111a2e;">
+            <span class="badge badge-green" style="margin-bottom: 8px;">VM 1 — Edge Guard</span>
+            <h4 style="color: #fff; font-size: 1rem;">pfSense &amp; Suricata</h4>
+            <p style="font-family: monospace; color: var(--accent-green); font-size: 0.85rem; margin: 6px 0;">192.168.10.1</p>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Firewall, IDS &amp; pfBlockerNG</div>
+            <div id="status-vm1" class="badge badge-green" style="margin-top: 10px;">ONLINE (1.2ms)</div>
+        </div>
+
+        <!-- VM-02 Node -->
+        <div class="stat-box" style="border: 2px solid var(--accent-purple); background: #111a2e;">
+            <span class="badge badge-purple" style="margin-bottom: 8px;">VM 2 — SIEM Brain</span>
+            <h4 style="color: #fff; font-size: 1rem;">Wazuh, Shuffle &amp; Hive</h4>
+            <p style="font-family: monospace; color: var(--accent-purple); font-size: 0.85rem; margin: 6px 0;">192.168.10.100</p>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Central Telemetry &amp; SOAR</div>
+            <div id="status-vm2" class="badge badge-green" style="margin-top: 10px;">ONLINE (0.8ms)</div>
+        </div>
+
+        <!-- VM-03 Node -->
+        <div class="stat-box" style="border: 2px solid var(--accent-orange); background: #111a2e;">
+            <span class="badge badge-orange" style="margin-bottom: 8px;">VM 3 — Deception</span>
+            <h4 style="color: #fff; font-size: 1rem;">T-Pot &amp; Auditd</h4>
+            <p style="font-family: monospace; color: var(--accent-orange); font-size: 0.85rem; margin: 6px 0;">192.168.10.101</p>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Cowrie Honeypot &amp; EDR Target</div>
+            <div id="status-vm3" class="badge badge-green" style="margin-top: 10px;">ONLINE (1.5ms)</div>
+        </div>
+    </div>
+</div>
+
+<!-- Routing & Firewall Table -->
+<div class="card">
+    <div class="card-header">
+        <h3>🛡️ Inter-VM Firewall Access Control List (ACL) &amp; Routing Rules</h3>
+        <span class="badge badge-cyan">Strict Segmentation</span>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>Rule ID</th>
+                <th>Source VLAN / IP</th>
+                <th>Destination Node</th>
+                <th>Allowed Ports / Protocols</th>
+                <th>Security Purpose</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="nav-num">ACL-01</span></td>
+                <td><code style="color: var(--accent-cyan);">192.168.56.0/24</code> (Host)</td>
+                <td><code style="color: var(--accent-green);">192.168.10.1</code> (VM-01)</td>
+                <td>TCP 443 (HTTPS), TCP 22 (SSH)</td>
+                <td>Management API &amp; Firewall Configuration</td>
+                <td><span class="badge badge-green">PERMIT</span></td>
+            </tr>
+            <tr>
+                <td><span class="nav-num">ACL-02</span></td>
+                <td><code style="color: var(--accent-orange);">192.168.10.101</code> (VM-03)</td>
+                <td><code style="color: var(--accent-purple);">192.168.10.100</code> (VM-02)</td>
+                <td>TCP 1514 (Wazuh Auth), TCP 1515 (Syslog)</td>
+                <td>Honeypot log streaming &amp; EDR agent telemetry</td>
+                <td><span class="badge badge-green">PERMIT</span></td>
+            </tr>
+            <tr>
+                <td><span class="nav-num">ACL-03</span></td>
+                <td><code style="color: var(--accent-orange);">192.168.10.101</code> (VM-03)</td>
+                <td><code style="color: var(--accent-cyan);">192.168.56.1</code> (Host)</td>
+                <td>ALL PORTS &amp; PROTOCOLS</td>
+                <td>Prevent honeypot compromise from pivoting to laptop</td>
+                <td><span class="badge badge-red">DENY / BLOCK</span></td>
+            </tr>
+            <tr>
+                <td><span class="nav-num">ACL-04</span></td>
+                <td><code style="color: var(--accent-purple);">192.168.10.100</code> (VM-02)</td>
+                <td><code style="color: var(--accent-green);">192.168.10.1</code> (VM-01)</td>
+                <td>TCP 443 (REST API), UDP 514 (Syslog)</td>
+                <td>SOAR playbook pushing automated IP block aliases</td>
+                <td><span class="badge badge-green">PERMIT</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

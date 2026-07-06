@@ -1,0 +1,130 @@
+<!-- ==============================================================================
+     SECTION 23 VIEW: DASHBOARDS & VISUALIZATION (18 PANELS)
+     ==============================================================================
+     Decoupled UI view template displaying real-time SIEM statistics and cards.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-cyan" style="margin-bottom: 8px;">Section 23 / Phase 01</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Autonomous Executive Command Center</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        18-Panel real-time visualization aggregating telemetry from VM-01 (IDS), VM-02 (SIEM/SOAR), and VM-03 (Honeypots).
+    </p>
+</div>
+
+<!-- Critical Alert Banner -->
+<div class="alert-banner">
+    <div>
+        <div class="title">🚨 CRITICAL P1 ALERT: MULTIPLE SSH BRUTE FORCE DETECTED AGAINST VM-03</div>
+        <div style="font-size: 0.85rem; color: #fff; margin-top: 4px;">Source IP: 185.220.101.45 | Target: 192.168.10.101 | Status: Automated Containment SLA Initiated.</div>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <button class="btn btn-red" onclick="switchTab('12'); Section12Controller.prefillIP('185.220.101.45');">🛡️ Execute Containment</button>
+        <button class="btn btn-cyan" onclick="switchTab('16');">⚡ Enrich Indicator</button>
+    </div>
+</div>
+
+<!-- 4-Column SIEM Telemetry Grid -->
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="stat-box">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">LIVE EVENTS PER SEC (EPS)</div>
+        <div id="stat-eps" class="num">1,420</div>
+    </div>
+    <div class="stat-box">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">ACTIVE WAZUH AGENTS</div>
+        <div id="stat-agents" class="num green">42 / 43</div>
+    </div>
+    <div class="stat-box">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">CRITICAL P1 ALERTS (24H)</div>
+        <div id="stat-p1" class="num red">3</div>
+    </div>
+    <div class="stat-box">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">SOAR SLA MTTR</div>
+        <div id="stat-mttr" class="num orange">1.42s</div>
+    </div>
+</div>
+
+<!-- 2-Column Grid: MITRE Heatmap & Node Health -->
+<div class="grid-2">
+    <!-- Top MITRE ATT&CK Techniques -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🎯 MITRE ATT&amp;CK Real-Time Heatmap (§08)</h3>
+            <span class="badge badge-cyan">Top 5 Hits</span>
+        </div>
+        <table class="soc-table">
+            <thead>
+                <tr>
+                    <th>Technique ID</th>
+                    <th>Tactical Name</th>
+                    <th>24h Hits</th>
+                    <th>Severity</th>
+                </tr>
+            </thead>
+            <tbody id="table-mitre-body">
+                <tr>
+                    <td><span class="nav-num">T1110</span></td>
+                    <td style="font-weight: 600;">Brute Force (SSH/SMB)</td>
+                    <td>842</td>
+                    <td><span class="badge badge-red">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><span class="nav-num">T1059.001</span></td>
+                    <td style="font-weight: 600;">PowerShell Script Execution</td>
+                    <td>315</td>
+                    <td><span class="badge badge-red">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><span class="nav-num">T1071.001</span></td>
+                    <td style="font-weight: 600;">Web Protocols (C2 Beacon)</td>
+                    <td>128</td>
+                    <td><span class="badge badge-purple">CRITICAL</span></td>
+                </tr>
+                <tr>
+                    <td><span class="nav-num">T1003</span></td>
+                    <td style="font-weight: 600;">OS Credential Dumping</td>
+                    <td>12</td>
+                    <td><span class="badge badge-purple">CRITICAL</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Virtual Machine Cluster Health -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🖥️ Virtual Machine Cluster Heartbeat (§20, §28)</h3>
+            <span class="badge badge-green">3/3 Nodes Online</span>
+        </div>
+        <table class="soc-table">
+            <thead>
+                <tr>
+                    <th>Node ID / Role</th>
+                    <th>IP Address</th>
+                    <th>CPU / RAM</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="table-nodes-body">
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent-cyan);">VM 1: Edge Guard<br><span style="font-size: 0.75rem; color: var(--text-muted);">pfSense &amp; Suricata IDS</span></td>
+                    <td style="font-family: monospace;">192.168.10.1</td>
+                    <td>14% / 38%</td>
+                    <td><span class="badge badge-green">ONLINE</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent-purple);">VM 2: SIEM Brain<br><span style="font-size: 0.75rem; color: var(--text-muted);">Wazuh, Shuffle &amp; TheHive</span></td>
+                    <td style="font-family: monospace;">192.168.10.100</td>
+                    <td>42% / 68%</td>
+                    <td><span class="badge badge-green">ONLINE</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent-orange);">VM 3: Deception Target<br><span style="font-size: 0.75rem; color: var(--text-muted);">T-Pot Honeypots &amp; Auditd</span></td>
+                    <td style="font-family: monospace;">192.168.10.101</td>
+                    <td>8% / 29%</td>
+                    <td><span class="badge badge-green">ONLINE</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+<!-- ==============================================================================
+     SECTION 04 VIEW: ENDPOINT LAYER — WINDOWS 11 HOST TELEMETRY & SURVEILLANCE
+     ==============================================================================
+     Interactive Windows 11 Live Telemetry Command Center showing real CPU/RAM
+     gauges, running processes table, and process termination defense.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-cyan" style="margin-bottom: 8px;">Section 04 / Host Defense</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Windows 11 Live Host Telemetry &amp; Surveillance</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Real-time system health metrics, CPU/Memory utilization, and process defense for your personal Windows workstation.
+    </p>
+</div>
+
+<!-- 4-Column Live System Metrics Grid -->
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card" style="padding: 16px; border-top: 3px solid var(--accent-cyan);">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">HOST OS / WORKSTATION</div>
+        <div id="sec04-hostname" class="num cyan" style="font-size: 1.3rem; margin: 8px 0;">WINDOWS 11 PC</div>
+        <div id="sec04-ip" style="font-family: monospace; font-size: 0.8rem; color: var(--accent-green);">192.168.56.1</div>
+    </div>
+    
+    <div class="card" style="padding: 16px; border-top: 3px solid var(--accent-green);">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">CPU UTILIZATION</div>
+        <div id="sec04-cpu" class="num green" style="font-size: 1.8rem; margin: 8px 0;">-- %</div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);">Active Processing Load</div>
+    </div>
+    
+    <div class="card" style="padding: 16px; border-top: 3px solid var(--accent-purple);">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">RAM / MEMORY LOAD</div>
+        <div id="sec04-ram" class="num purple" style="font-size: 1.8rem; margin: 8px 0;">-- %</div>
+        <div id="sec04-ram-detail" style="font-size: 0.78rem; color: var(--text-muted);">-- GB / -- GB</div>
+    </div>
+    
+    <div class="card" style="padding: 16px; border-top: 3px solid var(--accent-orange);">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">SYSTEM UPTIME</div>
+        <div id="sec04-uptime" class="num orange" style="font-size: 1.8rem; margin: 8px 0;">-- Hrs</div>
+        <div id="sec04-engine" style="font-size: 0.78rem; color: var(--text-muted);">Engine: psutil</div>
+    </div>
+</div>
+
+<!-- Active Process Surveillance Table -->
+<div class="card" style="border-color: var(--accent-cyan);">
+    <div class="card-header">
+        <h3>🔍 Active Running Processes (Memory &amp; CPU Surveillance)</h3>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-cyan" style="padding: 6px 12px; font-size: 0.8rem;" onclick="Section04Controller.refreshTelemetry()">🔄 Refresh Now</button>
+        </div>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>PID</th>
+                <th>Process Name</th>
+                <th>User Account</th>
+                <th>Memory Usage (RSS)</th>
+                <th>Status</th>
+                <th>Self-Defense Action</th>
+            </tr>
+        </thead>
+        <tbody id="sec04-processes-tbody">
+            <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">⌛ Fetching live Windows process table from backend API...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

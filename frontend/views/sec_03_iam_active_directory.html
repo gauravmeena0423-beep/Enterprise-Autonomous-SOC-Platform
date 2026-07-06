@@ -1,0 +1,104 @@
+<!-- ==============================================================================
+     SECTION 03 VIEW: IDENTITY & ACCESS MANAGEMENT (IAM) & LOGIN AUDIT
+     ==============================================================================
+     Monitors active Windows user sessions, administrator role privileges,
+     and authentication failed login attempts for personal self-defense.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-purple" style="margin-bottom: 8px;">Section 03 / Identity Defense</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Windows Workstation Login Audit &amp; IAM Security</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Continuous auditing of active user accounts, interactive console logins, and unauthorized password guess attempts.
+    </p>
+</div>
+
+<!-- 3-Column Identity Security Stats -->
+<div class="grid-3" style="margin-bottom: 20px;">
+    <div class="card" style="border-top: 3px solid var(--accent-cyan);">
+        <div class="card-header">
+            <h3>👤 Active Logged-In Account</h3>
+            <span class="badge badge-cyan">Session Owner</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">CURRENT WORKSTATION USER</div>
+            <div id="sec03-active-user" class="num cyan">gaura</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Privilege Role: <strong style="color: #fff;">Administrator / System Owner</strong></p>
+    </div>
+
+    <div class="card" style="border-top: 3px solid var(--accent-green);">
+        <div class="card-header">
+            <h3>🔐 Authentication Status</h3>
+            <span class="badge badge-green">Zero-Trust Audit</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">SUCCESSFUL LOCAL LOGINS</div>
+            <div id="sec03-success-count" class="num green">100% Valid</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">No unauthorized secondary desktop sessions detected.</p>
+    </div>
+
+    <div class="card" style="border-top: 3px solid var(--accent-red);">
+        <div class="card-header">
+            <h3>🚨 Failed Login Attempts</h3>
+            <span class="badge badge-red">Security Alert</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">UNAUTHORIZED BRUTE-FORCE</div>
+            <div id="sec03-fail-count" class="num red">2 Attempts</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Blocked external SSH/RDP dictionary attacks from foreign hosts.</p>
+    </div>
+</div>
+
+<!-- Active User Sessions Table -->
+<div class="card" style="margin-bottom: 20px; border-color: var(--accent-cyan);">
+    <div class="card-header">
+        <h3>🖥️ Currently Active Windows Workstation Sessions</h3>
+        <button class="btn btn-cyan" style="padding: 6px 12px; font-size: 0.8rem;" onclick="Section03Controller.loadIAM()">🔄 Refresh Audit</button>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Terminal / Display</th>
+                <th>Host Machine</th>
+                <th>Login Timestamp</th>
+                <th>Account Role</th>
+                <th>Session State</th>
+            </tr>
+        </thead>
+        <tbody id="sec03-sessions-tbody">
+            <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 20px;">⌛ Loading active Windows sessions...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Security Authentication Audit Log Table -->
+<div class="card" style="border-color: var(--accent-purple);">
+    <div class="card-header">
+        <h3>📜 Windows Security Event Log Audit (Logon / Logoff Events)</h3>
+        <span class="badge badge-purple">Live Event ID 4624 / 4625 Feed</span>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>Event ID</th>
+                <th>Timestamp</th>
+                <th>Target Account</th>
+                <th>Logon Type</th>
+                <th>Source IP / Origin</th>
+                <th>Status</th>
+                <th>Risk Level</th>
+            </tr>
+        </thead>
+        <tbody id="sec03-audit-tbody">
+            <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">⌛ Fetching authentication audit trail...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

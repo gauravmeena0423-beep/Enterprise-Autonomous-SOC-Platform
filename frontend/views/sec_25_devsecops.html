@@ -1,0 +1,43 @@
+<!-- ============================================================================== -->
+<!-- SECTION 25: DEVSECOPS & CI/CD PIPELINE SECURITY                            -->
+<!-- ============================================================================== -->
+<div class="view-header">
+    <div class="title-area">
+        <h2>🛠️ Section 25: DevSecOps & CI/CD Pipeline Security</h2>
+        <p>Automated SAST/SCA code scans, Docker container CVE scanning, dependency audits, and pre-commit secret leak prevention.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-info">CI/CD GATEKEEPER ACTIVE</span>
+        <button class="btn btn-primary" style="background: #00f0ff; color: #000; font-weight: bold;" onclick="runPipelineScan()">⚡ Trigger Pipeline Scan</button>
+    </div>
+</div>
+
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">SCANNED REPOSITORIES</div>
+        <div class="stat-value text-info" id="pipe-count">2</div>
+        <div class="stat-subtext">Git & Docker Registries</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">BLOCKED BUILDS</div>
+        <div class="stat-value text-danger" id="pipe-blocked-count">1</div>
+        <div class="stat-subtext">SAST / SCA Policy Violations</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">SECRET LEAKS CAUGHT</div>
+        <div class="stat-value text-warning" id="pipe-secrets">1</div>
+        <div class="stat-subtext">API Keys & Tokens Blocked</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">DOCKER ENGINE SCANNER</div>
+        <div class="stat-value text-success" style="font-size: 1.1rem; margin-top: 5px;">Trivy / Snyk Engine</div>
+        <div class="stat-subtext">Base Image Audit</div>
+    </div>
+</div>
+
+<div class="card" style="padding: 20px;">
+    <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 15px;">📦 CI/CD Build Logs & Vulnerability Gatekeeper</h3>
+    <div id="pipe-list" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="color: #64748b;">Loading pipeline scan logs...</div>
+    </div>
+</div>

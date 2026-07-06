@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Autonomous SOC & DFIR Command Center — v2.0-PROD</title>
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 28 Separated Views Navigation Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>🛡️ ENTERPRISE SOC</h1>
+                <div class="subtitle">28-Layer Autonomous Fabric</div>
+            </div>
+            <ul class="nav-list" id="sidebar-nav-list">
+                <li class="nav-item active" onclick="switchTab('23')" id="nav-23">
+                    <span class="nav-num">§23</span> Dashboards &amp; Visualization
+                </li>
+                <li class="nav-item" onclick="switchTab('01')" id="nav-01">
+                    <span class="nav-num">§01</span> Network Topology &amp; VMs
+                </li>
+                <li class="nav-item" onclick="switchTab('03')" id="nav-03">
+                    <span class="nav-num">§03</span> Identity &amp; Access Management
+                </li>
+                <li class="nav-item" onclick="switchTab('04')" id="nav-04">
+                    <span class="nav-num">§04</span> Endpoint Layer – Windows
+                </li>
+                <li class="nav-item" onclick="switchTab('06')" id="nav-06">
+                    <span class="nav-num">§06</span> SIEM &amp; Log Management
+                </li>
+                <li class="nav-item" onclick="switchTab('07')" id="nav-07">
+                    <span class="nav-num">§07</span> Network Security Monitoring
+                </li>
+                <li class="nav-item" onclick="switchTab('08')" id="nav-08">
+                    <span class="nav-num">§08</span> Detection Engineering &amp; Hunt
+                </li>
+                <li class="nav-item" onclick="switchTab('09')" id="nav-09">
+                    <span class="nav-num">§09</span> Threat Intelligence Platform
+                </li>
+                <li class="nav-item" onclick="switchTab('10')" id="nav-10">
+                    <span class="nav-num">§10</span> Vulnerability Management
+                </li>
+                <li class="nav-item" onclick="switchTab('11')" id="nav-11">
+                    <span class="nav-num">§11</span> Digital Forensics &amp; IR (DFIR)
+                </li>
+                <li class="nav-item" onclick="switchTab('12')" id="nav-12">
+                    <span class="nav-num">§12</span> SOAR &amp; Case Management
+                </li>
+                <li class="nav-item" onclick="switchTab('13')" id="nav-13">
+                    <span class="nav-num">§13</span> Attack Sim / Purple Team
+                </li>
+                <li class="nav-item" onclick="switchTab('14')" id="nav-14">
+                    <span class="nav-num">§14</span> Deception Technology (T-Pot)
+                </li>
+                <li class="nav-item" onclick="switchTab('16')" id="nav-16">
+                    <span class="nav-num">§16</span> Indicator Enrichment Pipeline
+                </li>
+                <li class="nav-item" onclick="switchTab('02')" id="nav-02">
+                    <span class="nav-num">§02</span> Perimeter &amp; Segmentation
+                </li>
+                <li class="nav-item" onclick="switchTab('05')" id="nav-05">
+                    <span class="nav-num">§05</span> Endpoint Layer – Linux
+                </li>
+                <li class="nav-item" onclick="switchTab('15')" id="nav-15">
+                    <span class="nav-num">§15</span> Automation &amp; Orchestration
+                </li>
+                <li class="nav-item" onclick="switchTab('17')" id="nav-17">
+                    <span class="nav-num">§17</span> Email Security (Bonus)
+                </li>
+                <li class="nav-item" onclick="switchTab('18')" id="nav-18">
+                    <span class="nav-num">§18</span> DNS Security (Bonus)
+                </li>
+                <li class="nav-item" onclick="switchTab('19')" id="nav-19">
+                    <span class="nav-num">§19</span> PKI / Certificate Authority
+                </li>
+                <li class="nav-item" onclick="switchTab('20')" id="nav-20">
+                    <span class="nav-num">§20</span> Backup &amp; Resilience (Bonus)
+                </li>
+                <li class="nav-item" onclick="switchTab('21')" id="nav-21">
+                    <span class="nav-num">§21</span> Asset Management / CMDB
+                </li>
+                <li class="nav-item" onclick="switchTab('22')" id="nav-22">
+                    <span class="nav-num">§22</span> Compliance &amp; Governance
+                </li>
+                <li class="nav-item" onclick="switchTab('24')" id="nav-24">
+                    <span class="nav-num">§24</span> Incident Lifecycle
+                </li>
+                <li class="nav-item" onclick="switchTab('25')" id="nav-25">
+                    <span class="nav-num">§25</span> Automated Reporting
+                </li>
+                <li class="nav-item" onclick="switchTab('26')" id="nav-26">
+                    <span class="nav-num">§26</span> Documentation &amp; Portfolio
+                </li>
+                <li class="nav-item" onclick="switchTab('27')" id="nav-27">
+                    <span class="nav-num">§27</span> Phased Build Roadmap
+                </li>
+                <li class="nav-item" onclick="switchTab('28')" id="nav-28">
+                    <span class="nav-num">§28</span> Suggested Repo Structure
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Workspace Content Area -->
+        <main class="main-content">
+            <!-- Top Diagnostic Header -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <h2 id="current-section-title">§23 Dashboards &amp; Visualization</h2>
+                </div>
+                <div style="display: flex; gap: 14px; align-items: center;">
+                    <div class="api-status-badge">
+                        <div id="api-status-dot" class="pulse-dot"></div>
+                        <span id="api-status-text">CONNECTING TO PYTHON API...</span>
+                    </div>
+                    <span class="badge badge-cyan">v2.0-PROD</span>
+                </div>
+            </header>
+
+            <!-- Dynamic View Containers -->
+            <section id="view-container" style="padding: 24px; flex: 1;">
+                <!-- Fully Coded View Modules -->
+                <div id="view-23" class="view-module active"></div>
+                <div id="view-01" class="view-module"></div>
+                <div id="view-02" class="view-module"></div>
+                <div id="view-03" class="view-module"></div>
+                <div id="view-04" class="view-module"></div>
+                <div id="view-05" class="view-module"></div>
+                <div id="view-06" class="view-module"></div>
+                <div id="view-07" class="view-module"></div>
+                <div id="view-08" class="view-module"></div>
+                <div id="view-09" class="view-module"></div>
+                <div id="view-10" class="view-module"></div>
+                <div id="view-11" class="view-module"></div>
+                <div id="view-12" class="view-module"></div>
+                <div id="view-13" class="view-module"></div>
+                <div id="view-14" class="view-module"></div>
+                <div id="view-15" class="view-module"></div>
+                <div id="view-16" class="view-module"></div>
+                <div id="view-17" class="view-module"></div>
+                <div id="view-18" class="view-module"></div>
+                <div id="view-19" class="view-module"></div>
+                <div id="view-20" class="view-module"></div>
+                <div id="view-21" class="view-module"></div>
+                <div id="view-22" class="view-module"></div>
+                <div id="view-24" class="view-module"></div>
+                <div id="view-25" class="view-module"></div>
+                <div id="view-26" class="view-module"></div>
+                <div id="view-27" class="view-module"></div>
+                <div id="view-28" class="view-module"></div>
+                
+                <!-- Generic Blueprint Fallback for remaining views -->
+                <div id="view-generic" class="view-module">
+                    <div class="card" style="text-align: center; padding: 60px 20px;">
+                        <h2 style="color: var(--accent-cyan); margin-bottom: 12px;">🏛️ Architectural Module Blueprint</h2>
+                        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                            This module is configured in the backend routing engine and VM node configurations. To view or modify specific detection rules, playbooks, or infrastructure scripts, see the corresponding directory tree in your Desktop folder.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Decoupled API Client & Modules -->
+    <script src="js/api/api_client.js"></script>
+    <script src="js/modules/sec_01_topology.js"></script>
+    <script src="js/modules/sec_02_firewall.js"></script>
+    <script src="js/modules/sec_03_iam.js"></script>
+    <script src="js/modules/sec_04_windows.js"></script>
+    <script src="js/modules/sec_06_siem.js"></script>
+    <script src="js/modules/sec_07_nsm.js"></script>
+    <script src="js/modules/sec_08_detections.js"></script>
+    <script src="js/modules/sec_09_tip.js"></script>
+    <script src="js/modules/sec_12_soar.js"></script>
+    <script src="js/modules/sec_14_honeypot.js"></script>
+    <script src="js/modules/sec_16_enrichment.js"></script>
+    <script src="js/modules/sec_24_compliance.js"></script>
+    <script src="js/modules/sec_17_malware.js"></script>
+    <script src="js/modules/sec_18_phishing.js"></script>
+    <script src="js/modules/sec_20_ot_physical.js"></script>
+    <script src="js/modules/sec_21_crypto_devsecops.js"></script>
+    <script src="js/modules/sec_27_ir_reporting.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+

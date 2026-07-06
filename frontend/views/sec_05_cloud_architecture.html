@@ -1,0 +1,69 @@
+<!-- ============================================================================== -->
+<!-- SECTION 05: CLOUD SECURITY ARCHITECTURE & ZERO-TRUST GATEWAYS               -->
+<!-- ============================================================================== -->
+
+<div class="view-header">
+    <div class="title-area">
+        <h2>☁️ Section 05: Cloud Security Architecture & Zero-Trust Gateways</h2>
+        <p>Hybrid cloud security fabric, Web Application Firewall (WAF), DDoS mitigation, and encrypted TLS tunnels.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-success">ZERO-TRUST MESH ACTIVE</span>
+        <button class="btn btn-outline" onclick="loadCloudSecurityData()">🔄 Refresh Cloud Gateways</button>
+    </div>
+</div>
+
+<!-- Cloud Fabric Health Summary -->
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">CLOUD FABRIC STATUS</div>
+        <div class="stat-value text-success" id="cloud-mesh-status">ONLINE</div>
+        <div class="stat-subtext">Hybrid Multi-Cloud Engine</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">ZERO-TRUST ENCRYPTION</div>
+        <div class="stat-value text-info" id="cloud-tls-mode">mTLS 1.3</div>
+        <div class="stat-subtext">Mutual TLS Authentication</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">CLOUD NODES</div>
+        <div class="stat-value text-accent" id="cloud-node-count">3</div>
+        <div class="stat-subtext">AWS / Azure / Local Edge</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">ACTIVE TUNNELS</div>
+        <div class="stat-value text-warning" id="cloud-tunnel-count">6</div>
+        <div class="stat-subtext">IPSec & SSL VPN Tunnels</div>
+    </div>
+</div>
+
+<!-- Zero-Trust Gateway Node Cards -->
+<h3 style="margin: 20px 0 15px 0; color: #fff; font-size: 1.1rem;">🌐 Hybrid Cloud Gateway Nodes & Edge WAF Status</h3>
+<div class="grid-3" id="cloud-gateways-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+    <div class="card" style="padding: 20px; text-align: center; color: #64748b;">Loading cloud nodes...</div>
+</div>
+
+<!-- Zero-Trust Architecture Explanatory Panel -->
+<div class="card" style="margin-top: 25px; padding: 25px; background: #131c2e; border: 1px solid #1e293b;">
+    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+        <div style="font-size: 2rem;">🛡️</div>
+        <div>
+            <h3 style="color: #00f0ff; margin: 0; font-size: 1.2rem;">Zero-Trust Architecture (ZTA) & Micro-Segmentation</h3>
+            <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 0.9rem;">How our decoupled platform enforces "Never Trust, Always Verify" across your local host and cloud VMs.</p>
+        </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 15px;">
+        <div style="background: #0b111e; padding: 15px; border-radius: 6px; border-left: 3px solid #00f0ff;">
+            <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 0.95rem;">1. Mutual TLS (mTLS) Auth</h4>
+            <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0;">Every API request between frontend, backend, and cloud sensors requires cryptographic certificate verification.</p>
+        </div>
+        <div style="background: #0b111e; padding: 15px; border-radius: 6px; border-left: 3px solid #00e87a;">
+            <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 0.95rem;">2. Least-Privilege IAM</h4>
+            <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0;">Users and processes only receive access to specific firewall ports and APIs required for their active role.</p>
+        </div>
+        <div style="background: #0b111e; padding: 15px; border-radius: 6px; border-left: 3px solid #ff0055;">
+            <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 0.95rem;">3. Micro-Segmentation</h4>
+            <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0;">The SOC subnet (`192.168.10.0/24`) is strictly isolated from honeypot traps (`.101`) to prevent lateral movement.</p>
+        </div>
+    </div>
+</div>

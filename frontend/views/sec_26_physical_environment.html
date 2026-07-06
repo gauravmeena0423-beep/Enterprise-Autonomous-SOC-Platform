@@ -1,0 +1,43 @@
+<!-- ============================================================================== -->
+<!-- SECTION 26: PHYSICAL SECURITY & ENVIRONMENT MONITORING                     -->
+<!-- ============================================================================== -->
+<div class="view-header">
+    <div class="title-area">
+        <h2>⚡ Section 26: Physical Security & Environment Monitoring</h2>
+        <p>Real-time laptop battery status, AC grid power surveillance, CPU thermal sensors, UPS runtime, and chassis intrusion detection.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-success">ENVIRONMENT NORMAL</span>
+        <button class="btn btn-primary" style="background: #ff0055; color: #fff; font-weight: bold; border: none;" onclick="simulatePowerEvent()">🚨 Simulate AC Power Loss</button>
+    </div>
+</div>
+
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">BATTERY CAPACITY</div>
+        <div class="stat-value text-success" id="phys-battery">98%</div>
+        <div class="stat-subtext">Charging / Active</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">AC GRID STATUS</div>
+        <div class="stat-value text-info" id="phys-ac" style="font-size: 1.1rem; margin-top: 5px;">CONNECTED</div>
+        <div class="stat-subtext">220V Main Grid</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">CPU THERMAL SENSOR</div>
+        <div class="stat-value text-accent" id="phys-temp">51°C</div>
+        <div class="stat-subtext">Normal Range</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">CHASSIS INTRUSION</div>
+        <div class="stat-value text-success" style="font-size: 1.1rem; margin-top: 5px;">SECURE</div>
+        <div class="stat-subtext">Case Switch Closed</div>
+    </div>
+</div>
+
+<div class="card" style="padding: 20px;">
+    <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 15px;">🔌 Physical Power & Environmental Event Log</h3>
+    <div id="phys-events-list" style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="color: #64748b;">Loading environmental sensors...</div>
+    </div>
+</div>

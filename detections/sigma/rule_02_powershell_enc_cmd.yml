@@ -1,0 +1,54 @@
+# ==============================================================================
+# ENTERPRISE SOC & DFIR PLATFORM — SIGMA DETECTION RULE
+# ==============================================================================
+# Module: detections/sigma/rule_02_powershell_enc_cmd.yml
+# Layer Mapping: Section 08 (Detection Engineering) & Section 04 (Windows EDR)
+# Description: Detects suspicious obfuscated PowerShell execution using base64
+#              encoded payloads or hidden window styles (MITRE ATT&CK T1059.001).
+# ==============================================================================
+
+title: Suspicious Obfuscated PowerShell Command Execution
+id: 4a3b2c1d-8e7f-6a5b-4c3d-2e1f0a9b8c7d
+status: production
+description: |
+  Detects the execution of PowerShell with suspicious command line arguments such as
+  EncodedCommand, Hidden WindowStyle, Bypass ExecutionPolicy, or remote download cradles.
+author: Enterprise SOC & DFIR Detection Engineering Team
+date: 2026/07/04
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_engine:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\powershell_ise.exe'
+  selection_obfuscation:
+    CommandLine|contains|all:
+      - '-enc'
+      - '-w'
+      - 'hidden'
+  selection_cradle:
+    CommandLine|contains:
+      - 'IEX'
+      - 'Invoke-Expression'
+      - 'DownloadString'
+      - 'DownloadFile'
+      - 'FromBase64String'
+      - '-ExecutionPolicy Bypass'
+      - '-NoProfile -NonInteractive'
+  condition: selection_engine and (selection_obfuscation or selection_cradle)
+falsepositives:
+  - Enterprise software management tools (SCCM, Intune) running administrative scripts.
+  - Legitimate developer background tasks using hidden windows.
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense_evasion
+  - attack.t1027
+  - wazuh.rule_id.91802

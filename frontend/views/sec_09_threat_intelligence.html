@@ -1,0 +1,63 @@
+<!-- ==============================================================================
+     SECTION 09 VIEW: THREAT INTELLIGENCE PLATFORM (TIP) & PERSONAL BLOCKLIST
+     ==============================================================================
+     Personal Cyber Blacklist Vault. Allows registering custom IP addresses,
+     file hashes, and domain IOCs for instant local network defense.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-red" style="margin-bottom: 8px;">Section 09 / Threat Intelligence</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Personal Cyber Threat Blocklist &amp; IOC Vault</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Register and manage custom dangerous IP addresses, malicious SHA-256 file hashes, and attacker domain names.
+    </p>
+</div>
+
+<!-- Add New Threat IOC Control Panel -->
+<div class="card" style="margin-bottom: 24px; border-color: var(--accent-red); background: rgba(255, 69, 58, 0.04);">
+    <div class="card-header">
+        <h3>➕ Register Custom Threat Indicator (Personal Blacklist)</h3>
+        <span class="badge badge-red">Instant Firewall Enforcement</span>
+    </div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px;">
+        <select id="sec09-type" class="soc-input" style="width: 180px; padding: 10px; background: #0b111e; color: #fff; border: 1px solid #1e293b; border-radius: 6px;">
+            <option value="IP_ADDRESS">🌐 IP Address</option>
+            <option value="FILE_HASH_SHA256">🔑 SHA-256 Hash</option>
+            <option value="DOMAIN_NAME">🌍 Domain Name</option>
+        </select>
+        <input type="text" id="sec09-value" class="soc-input" placeholder="e.g. 185.220.101.99 or abc123hash..." style="flex: 2; min-width: 240px; padding: 10px; background: #0b111e; color: #fff; border: 1px solid #1e293b; border-radius: 6px;">
+        <input type="text" id="sec09-actor" class="soc-input" placeholder="Threat Actor / Reason (e.g. Suspicious Scanner)" style="flex: 1.5; min-width: 200px; padding: 10px; background: #0b111e; color: #fff; border: 1px solid #1e293b; border-radius: 6px;">
+        <select id="sec09-severity" class="soc-input" style="width: 130px; padding: 10px; background: #0b111e; color: #fff; border: 1px solid #1e293b; border-radius: 6px;">
+            <option value="CRITICAL">🚨 CRITICAL</option>
+            <option value="HIGH">⚠️ HIGH</option>
+            <option value="MEDIUM">🔸 MEDIUM</option>
+        </select>
+        <button class="btn btn-red" style="padding: 10px 20px; font-weight: 600;" onclick="Section09Controller.addIOC()">🛡️ Add to Blocklist</button>
+    </div>
+</div>
+
+<!-- Personal Threat IOC Register Table -->
+<div class="card" style="border-color: var(--accent-purple);">
+    <div class="card-header">
+        <h3>🛡️ Registered Personal Cyber Threat Indicators (IOC Vault)</h3>
+        <button class="btn btn-purple" style="padding: 6px 12px; font-size: 0.8rem;" onclick="Section09Controller.loadTIP()">🔄 Refresh Blocklist</button>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>IOC ID</th>
+                <th>Indicator Type</th>
+                <th>Indicator Value / Target</th>
+                <th>Threat Actor / Reason</th>
+                <th>Severity</th>
+                <th>Enforcement State</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="sec09-iocs-tbody">
+            <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">⌛ Loading Personal IOC blocklist from backend API...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

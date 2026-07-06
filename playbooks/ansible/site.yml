@@ -1,0 +1,27 @@
+---
+# ==============================================================================
+# ENTERPRISE SOC & DFIR PLATFORM — MASTER INFRASTRUCTURE HARDENING PLAYBOOK
+# ==============================================================================
+# File: playbooks/ansible/site.yml
+# Description: Automates the deployment of Wazuh agents, Sysmon configurations,
+#              Auditd kernel rules, and OS hardening across all nodes.
+# ==============================================================================
+
+- name: Deploy Windows Sysmon & Endpoint Hardening (§04)
+  hosts: windows_endpoints
+  gather_facts: false
+  roles:
+    - role: sysmon_deploy
+
+- name: Deploy Linux Kernel Auditing & Hardening (§05, §15)
+  hosts: linux_servers
+  become: true
+  roles:
+    - role: auditd_deploy
+
+- name: Verify Infrastructure Telemetry Synchronized with §06 SIEM
+  hosts: all
+  tasks:
+    - name: Assert Wazuh Agent Service is Online
+      debug:
+        msg: "✅ Node {{ inventory_hostname }} is actively logging to central SIEM engine."

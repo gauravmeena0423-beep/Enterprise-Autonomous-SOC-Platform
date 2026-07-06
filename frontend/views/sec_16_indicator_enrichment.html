@@ -1,0 +1,100 @@
+<!-- ==============================================================================
+     SECTION 16 VIEW: INDICATOR ENRICHMENT PIPELINE & THREAT INTEL
+     ==============================================================================
+     Decoupled UI view template for real-time indicator lookup.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-cyan" style="margin-bottom: 8px;">Section 16 / Phase 11</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Global Indicator Enrichment Pipeline</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Real-time asynchronous orchestration querying VirusTotal v3, AbuseIPDB v2, and Shodan Host Intelligence.
+    </p>
+</div>
+
+<!-- Interactive Query Bar -->
+<div class="card" style="border-color: var(--accent-cyan);">
+    <div class="card-header">
+        <h3>🔍 Live Multi-Source Threat Intelligence Lookup</h3>
+        <span id="enrich-mode-badge" class="badge badge-orange">Checking API Mode...</span>
+    </div>
+    <div style="display: flex; gap: 14px; align-items: center;">
+        <input type="text" id="sec16-ip-input" class="form-control" style="flex: 1;" placeholder="Enter IPv4 / Domain (e.g. 185.220.101.45 or 141.98.11.23)..." value="185.220.101.45">
+        <button id="sec16-enrich-btn" class="btn btn-cyan" onclick="Section16Controller.runEnrichment()">
+            ⚡ Execute Live Enrichment
+        </button>
+    </div>
+</div>
+
+<!-- Enrichment Results Grid -->
+<div id="sec16-results-container" style="display: none;">
+    <!-- Top Summary Banner -->
+    <div id="sec16-verdict-banner" class="alert-banner" style="margin-bottom: 20px;">
+        <div>
+            <div id="sec16-verdict-title" class="title">CRITICAL THREAT CONFIRMED (RISK SCORE: 88/100)</div>
+            <div id="sec16-verdict-sub" style="font-size: 0.85rem; color: #fff; margin-top: 4px;">Target IP 185.220.101.45 is a known TOR Exit Node associated with SSH brute-force campaigns.</div>
+        </div>
+        <button class="btn btn-red" onclick="switchTab('12'); Section12Controller.prefillIP('185.220.101.45');">
+            🛡️ Send to SOAR Containment (§12)
+        </button>
+    </div>
+
+    <!-- 3-Column Intelligence Grid -->
+    <div class="grid-3" style="margin-bottom: 20px;">
+        <!-- VirusTotal Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3>🦠 VirusTotal v3 Report</h3>
+                <span id="vt-score-badge" class="badge badge-red">Score: 88/100</span>
+            </div>
+            <div class="stat-box" style="margin-bottom: 14px;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">MALICIOUS ENGINE DETECTIONS</div>
+                <div id="vt-malicious-count" class="num red">14 / 68</div>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Country / ASN:</strong> <span id="vt-country">RU (Rostelecom)</span></p>
+            <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Harmless / Clean:</strong> <span id="vt-harmless" style="color: var(--accent-green);">54 engines</span></p>
+            <p style="font-size: 0.88rem;"><strong>Status:</strong> <span id="vt-status" style="color: var(--accent-cyan);">API Verified</span></p>
+        </div>
+
+        <!-- AbuseIPDB Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3>🚨 AbuseIPDB v2 Metrics</h3>
+                <span id="abuse-score-badge" class="badge badge-red">Abuse: 95%</span>
+            </div>
+            <div class="stat-box" style="margin-bottom: 14px;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">TOTAL HISTORICAL ABUSE REPORTS</div>
+                <div id="abuse-total-reports" class="num orange">184</div>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>ISP / Domain:</strong> <span id="abuse-isp">Rostelecom PJSC (rt.ru)</span></p>
+            <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Usage Type:</strong> <span id="abuse-usage">Data Center / Transit</span></p>
+            <p style="font-size: 0.88rem;"><strong>Whitelisted:</strong> <span id="abuse-white" style="color: var(--accent-red);">No (High Risk)</span></p>
+        </div>
+
+        <!-- Shodan Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3>🌐 Shodan Host Intelligence</h3>
+                <span id="shodan-port-badge" class="badge badge-cyan">5 Open Ports</span>
+            </div>
+            <div class="stat-box" style="margin-bottom: 14px;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">KNOWN CVE VULNERABILITIES</div>
+                <div id="shodan-cve-count" class="num purple">3 CVEs</div>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Operating System:</strong> <span id="shodan-os">Debian Linux 11</span></p>
+            <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Open Ports:</strong> <span id="shodan-ports" style="font-family: monospace; color: var(--accent-cyan);">22, 80, 443, 8080, 9050</span></p>
+            <p style="font-size: 0.88rem;"><strong>Top CVE:</strong> <span id="shodan-top-cve" style="color: var(--accent-purple);">CVE-2023-4863</span></p>
+        </div>
+    </div>
+
+    <!-- Raw API JSON Output -->
+    <div class="card">
+        <div class="card-header">
+            <h3>💻 Unified JSON Intelligence Payload (REST API Response)</h3>
+            <span class="badge badge-green">200 OK</span>
+        </div>
+        <pre id="sec16-raw-json" style="background: #090d14; padding: 16px; border-radius: 6px; border: 1px solid var(--border-color); color: #00e87a; font-family: monospace; font-size: 0.82rem; overflow-x: auto; max-height: 280px;">
+// Querying backend server...
+        </pre>
+    </div>
+</div>

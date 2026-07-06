@@ -1,0 +1,140 @@
+<!-- ============================================================================== -->
+<!-- SECTION 02: PERIMETER DEFENSE & FIREWALL ACCESS CONTROL LISTS               -->
+<!-- ============================================================================== -->
+
+<div class="view-header">
+    <div class="title-area">
+        <h2>🛡️ Section 02: Perimeter Defense & Firewall Routing Engine</h2>
+        <p>Stateful Deep Packet Inspection (DPI), Access Control Lists (ACLs), and Hybrid Host-Gateway Packet Filtering.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-success">INSPECTION ACTIVE</span>
+        <button class="btn btn-outline" onclick="loadPerimeterFirewallData()">🔄 Refresh Firewall Stats</button>
+    </div>
+</div>
+
+<!-- Perimeter Health Summary Bar -->
+<div class="grid-4" id="firewall-stats-grid">
+    <div class="card stat-card">
+        <div class="stat-label">TOTAL ACL RULES</div>
+        <div class="stat-value text-info" id="fw-total-rules">--</div>
+        <div class="stat-subtext">Active Policy Engine</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">ACTIVE RULES</div>
+        <div class="stat-value text-success" id="fw-active-rules">--</div>
+        <div class="stat-subtext">Enforced in Real-Time</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">BLOCKED PACKETS (24H)</div>
+        <div class="stat-value text-danger" id="fw-blocked-packets">--</div>
+        <div class="stat-subtext">Threats Dropped at Perimeter</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">INSPECTION MODE</div>
+        <div class="stat-value text-accent" style="font-size: 1.1rem; margin-top: 5px;" id="fw-inspection-mode">DPI + Stateful</div>
+        <div class="stat-subtext" id="fw-default-policy">DROP ALL INBOUND</div>
+    </div>
+</div>
+
+<!-- Main Section: Add New ACL Rule & Active Rules Table -->
+<div class="grid-3" style="margin-top: 20px; display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
+    
+    <!-- Left Column: Add Custom ACL Rule Form -->
+    <div class="card" style="padding: 20px;">
+        <h3 style="margin-bottom: 15px; color: #00f0ff; font-size: 1.1rem;">⚡ Add Custom ACL Firewall Rule</h3>
+        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 15px;">Define packet filtering policy to block or allow IP subnets and destination ports instantly.</p>
+        
+        <form id="acl-rule-form" onsubmit="submitAclRule(event)">
+            <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px;">Action / Policy</label>
+                <select id="acl-action" class="input-field" style="width: 100%; padding: 8px; background: #0b111e; color: #fff; border: 1px solid #334155; border-radius: 4px;">
+                    <option value="DENY">🚫 DENY / DROP PACKET</option>
+                    <option value="ALLOW">✅ ALLOW / PASS TRAFFIC</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px;">Protocol</label>
+                <select id="acl-proto" class="input-field" style="width: 100%; padding: 8px; background: #0b111e; color: #fff; border: 1px solid #334155; border-radius: 4px;">
+                    <option value="TCP">TCP (Stateful Stream)</option>
+                    <option value="UDP">UDP (Datagram)</option>
+                    <option value="ICMP">ICMP (Ping / Trace)</option>
+                    <option value="ALL">ALL PROTOCOLS</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px;">Source IP / CIDR</label>
+                <input type="text" id="acl-source" placeholder="e.g. 185.220.101.45 or 10.0.0.0/24" required style="width: 100%; padding: 8px; background: #0b111e; color: #00f0ff; border: 1px solid #334155; border-radius: 4px; font-family: Consolas;">
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px;">Destination Port</label>
+                <input type="text" id="acl-port" placeholder="e.g. 80, 443, 3389, or Any" required style="width: 100%; padding: 8px; background: #0b111e; color: #fff; border: 1px solid #334155; border-radius: 4px; font-family: Consolas;">
+            </div>
+
+            <div style="margin-bottom: 18px;">
+                <label style="display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px;">Rule Description</label>
+                <input type="text" id="acl-desc" placeholder="Why is this rule being added?" required style="width: 100%; padding: 8px; background: #0b111e; color: #fff; border: 1px solid #334155; border-radius: 4px;">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px; font-weight: bold; background: #00f0ff; color: #000; border: none; cursor: pointer;">
+                🛡️ Enforce Firewall Rule
+            </button>
+        </form>
+    </div>
+
+    <!-- Right Column: Active ACL Rules Table -->
+    <div class="card" style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="color: #fff; font-size: 1.1rem;">📋 Active Access Control List (ACL) Vault</h3>
+            <span style="font-size: 0.8rem; color: #00e87a;">● Enforced on Host & Gateway</span>
+        </div>
+        
+        <div class="table-container" style="max-height: 380px; overflow-y: auto;">
+            <table class="data-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #334155; color: #94a3b8; font-size: 0.8rem;">
+                        <th style="padding: 10px;">ID / PRI</th>
+                        <th style="padding: 10px;">ACTION</th>
+                        <th style="padding: 10px;">PROTO</th>
+                        <th style="padding: 10px;">SOURCE IP</th>
+                        <th style="padding: 10px;">PORT</th>
+                        <th style="padding: 10px;">DESCRIPTION</th>
+                        <th style="padding: 10px;">HITS</th>
+                        <th style="padding: 10px;">STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="acl-rules-tbody" style="font-size: 0.85rem;">
+                    <tr><td colspan="8" style="text-align: center; padding: 20px; color: #64748b;">Loading firewall rules...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bottom Section: Gateway Routing Policies Table -->
+<div class="card" style="margin-top: 20px; padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3 style="color: #fff; font-size: 1.1rem;">🌐 Network Gateway Routing Policies & Subnet Interfaces</h3>
+        <span class="badge badge-info">HYBRID FABRIC ROUTING</span>
+    </div>
+    <div class="table-container">
+        <table class="data-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid #334155; color: #94a3b8; font-size: 0.8rem;">
+                    <th style="padding: 10px;">DESTINATION SUBNET</th>
+                    <th style="padding: 10px;">GATEWAY IP</th>
+                    <th style="padding: 10px;">INTERFACE NAME</th>
+                    <th style="padding: 10px;">METRIC</th>
+                    <th style="padding: 10px;">ROUTE TYPE</th>
+                </tr>
+            </thead>
+            <tbody id="routing-table-tbody" style="font-size: 0.85rem; font-family: Consolas;">
+                <tr><td colspan="5" style="text-align: center; padding: 20px; color: #64748b;">Loading gateway routes...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>

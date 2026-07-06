@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================================== -->
+<!-- ENTERPRISE SOC & DFIR PLATFORM — VM 1 PFSENSE FIREWALL CONFIGURATION       -->
+<!-- ============================================================================== -->
+<!-- File: vm1_firewall_edge/pfsense_config/config.xml                          -->
+<!-- Target Layer: Section 02 (Perimeter Defense) & Section 12 (SOAR Containment)   -->
+<!-- Description: Master XML template for pfSense 2.7+ with SOAR alias tables,  -->
+<!--              remote syslog streaming to VM2 Wazuh SIEM, and Suricata bindings. -->
+<!-- ============================================================================== -->
+<pfsense>
+  <version>23.9</version>
+  <lastchange></lastchange>
+  <system>
+    <hostname>vm1-pfsense-edge</hostname>
+    <domain>soc.local</domain>
+    <dnsserver>8.8.8.8</dnsserver>
+    <dnsserver>1.1.1.1</dnsserver>
+    <timezone>Asia/Kolkata</timezone>
+    <webgui>
+      <protocol>https</protocol>
+      <port>443</port>
+      <max_procs>4</max_procs>
+    </webgui>
+    <syslog>
+      <enable>true</enable>
+      <remoteserver>192.168.10.100:514</remoteserver>
+      <remoteserver2></remoteserver2>
+      <remoteprotocol>udp</remoteprotocol>
+      <filter>true</filter>
+      <dhcp>true</dhcp>
+      <auth>true</auth>
+      <portalauth>true</portalauth>
+      <dpinger>true</dpinger>
+      <logall>true</logall>
+    </syslog>
+  </system>
+  <interfaces>
+    <wan>
+      <enable>true</enable>
+      <if>em0</if>
+      <descr><![CDATA[WAN_UNTRUSTED]]></descr>
+      <ipaddr>dhcp</ipaddr>
+      <dhcp6-ia-chan-len>0</dhcp6-ia-chan-len>
+      <blockbogons>true</blockbogons>
+      <blockpriv>true</blockpriv>
+    </wan>
+    <lan>
+      <enable>true</enable>
+      <if>em1</if>
+      <descr><![CDATA[LAN_SOC_INTERNAL]]></descr>
+      <ipaddr>192.168.10.1</ipaddr>
+      <subnet>24</subnet>
+    </lan>
+  </interfaces>
+  <tables>
+    <table xmlns:dt="urn:schemas-microsoft-com:datatypes">
+      <name>SOC_AUTOMATED_BLOCKLIST</name>
+      <descr><![CDATA[Dynamically populated by Section 12 Shuffle SOAR automated containment playbooks]]></descr>
+      <type>host</type>
+      <aliasurl></aliasurl>
+      <entry>
+        <address>185.220.101.45</address>
+        <detail>TOR Exit Node / C2 Scanner (Initial Seed)</detail>
+      </entry>
+      <entry>
+        <address>141.98.11.23</address>
+        <detail>Known SSH Brute Force Botnet (Initial Seed)</detail>
+      </entry>
+    </table>
+    <table>
+      <name>TOR_EXIT_NODES</name>
+      <descr><![CDATA[Public TOR exit node IP feed blocklist]]></descr>
+      <type>urltable</type>
+      <url>https://check.torproject.org/cgi-bin/TorBulkExitList.py?ip=192.168.10.1</url>
+      <updatefreq>7</updatefreq>
+    </table>
+  </tables>
+  <filter>
+    <!-- Rule 1: SOAR Automated Immediate Drop -->
+    <rule>
+      <id>1001</id>
+      <tracker>1720001001</tracker>
+      <type>block</type>
+      <interface>wan</interface>
+      <ipprotocol>inet</ipprotocol>
+      <statetype>keep state</statetype>
+      <descr><![CDATA[[SOAR SLA ENFORCEMENT] Block ingress from SOC_AUTOMATED_BLOCKLIST]]></descr>
+      <source>
+        <address>SOC_AUTOMATED_BLOCKLIST</address>
+      </source>
+      <destination>
+        <any></any>
+      </destination>
+      <log>true</log>
+    </rule>
+    <!-- Rule 2: Block TOR Exit Nodes -->
+    <rule>
+      <id>1002</id>
+      <tracker>1720001002</tracker>
+      <type>block</type>
+      <interface>wan</interface>
+      <ipprotocol>inet</ipprotocol>
+      <descr><![CDATA[Block Known TOR Exit Nodes]]></descr>
+      <source>
+        <address>TOR_EXIT_NODES</address>
+      </source>
+      <destination>
+        <any></any>
+      </destination>
+      <log>true</log>
+    </rule>
+    <!-- Rule 3: Allow Internal LAN to WAN outbound traffic -->
+    <rule>
+      <id>1003</id>
+      <tracker>1720001003</tracker>
+      <type>pass</type>
+      <interface>lan</interface>
+      <ipprotocol>inet</ipprotocol>
+      <descr><![CDATA[Default LAN to any outbound rule]]></descr>
+      <source>
+        <network>lan</network>
+      </source>
+      <destination>
+        <any></any>
+      </destination>
+    </rule>
+  </filter>
+  <installedpackages>
+    <suricata>
+      <config>
+        <enable>true</enable>
+        <interface>em0</interface>
+        <enable_eve_log>true</enable_eve_log>
+        <eve_log_syslog>true</eve_log_syslog>
+        <eve_log_syslog_facility>local1</eve_log_syslog_facility>
+        <eve_log_syslog_priority>info</eve_log_syslog_priority>
+        <block_offenders>true</block_offenders>
+        <block_drops_only>false</block_drops_only>
+        <kill_states>true</kill_states>
+      </config>
+    </suricata>
+  </installedpackages>
+</pfsense>

@@ -1,0 +1,46 @@
+# ==============================================================================
+# ENTERPRISE SOC & DFIR PLATFORM — SIGMA DETECTION RULE
+# ==============================================================================
+# Module: detections/sigma/rule_01_ssh_bruteforce.yml
+# Layer Mapping: Section 08 (Detection Engineering) & Section 06 (SIEM)
+# Description: Detects high-frequency Linux SSH authentication failures
+#              indicative of brute-force campaigns (MITRE ATT&CK T1110.001).
+# ==============================================================================
+
+title: High-Frequency Linux SSH Brute Force Authentication Attempt
+id: 9b8c7f6e-5a4b-3c2d-1e0f-9a8b7c6d5e4f
+status: production
+description: |
+  Detects multiple SSH login failures from a single external IP address within a short time window.
+  Triggers automated SOAR containment playbook PB-01 on pfSense edge gateway when severity threshold is met.
+author: Enterprise SOC & DFIR Detection Engineering Team
+date: 2026/07/04
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+  - https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection_auth_fail:
+    event_type: auth_failure
+    process_name: sshd
+    message|contains:
+      - 'Failed password for'
+      - 'Invalid user'
+      - 'Connection closed by authenticating user'
+  filter_local_mgmt:
+    src_ip|startswith:
+      - '10.0.0.'
+      - '192.168.56.'
+  timeframe: 60s
+  condition: selection_auth_fail and not filter_local_mgmt | count() > 5
+falsepositives:
+  - Legitimate system administrators mistyping passwords or using expired SSH keys.
+  - Automated deployment scripts (Ansible, Terraform) with misconfigured credentials.
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+  - wazuh.rule_id.5712
+  - soar.action.pfsense_block

@@ -1,0 +1,32 @@
+{
+  "id": "PB-003-THEHIVE-SYNC",
+  "name": "Automated Incident Case Creation & SLA Tracking in TheHive",
+  "description": "Creates a structured DFIR investigation case when high-severity SIEM alerts trigger.",
+  "version": "1.5.0",
+  "actions": [
+    {
+      "id": "create_case",
+      "app": "TheHive 5 REST API",
+      "action": "createIncident",
+      "parameters": {
+        "title": "SOC Alert: {{trigger.title}} on {{trigger.hostname}}",
+        "severity": 3,
+        "tlp": 2,
+        "pap": 2,
+        "tags": ["automated-soar", "wazuh-siem", "purple-team-verified"]
+      }
+    },
+    {
+      "id": "assign_tasks",
+      "app": "TheHive 5 REST API",
+      "action": "createTask",
+      "parameters": {
+        "case_id": "{{create_case.case_id}}",
+        "title": "Execute Memory Forensic Dump via Velociraptor (§11)",
+        "owner": "Gaurav (Commander)",
+        "status": "Waiting"
+      },
+      "depends_on": ["create_case"]
+    }
+  ]
+}

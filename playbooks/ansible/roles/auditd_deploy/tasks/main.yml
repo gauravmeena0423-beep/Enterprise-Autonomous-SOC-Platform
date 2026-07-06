@@ -1,0 +1,27 @@
+---
+# ==============================================================================
+# ROLE: auditd_deploy — Linux Kernel Syscall Auditing (§05)
+# ==============================================================================
+- name: Ensure auditd package is installed
+  package:
+    name: auditd
+    state: present
+
+- name: Deploy custom immutable audit rules
+  copy:
+    dest: /etc/audit/rules.d/soc_master.rules
+    content: |
+      -D
+      -b 8192
+      -w /etc/passwd -p wa -k identity_changes
+      -w /etc/shadow -p wa -k identity_changes
+      -w /var/log/sudo.log -p wa -k sudo_log
+      -a always,exit -F arch=b64 -S execve -k process_execution
+      -e 2
+  notify: restart auditd
+
+- name: Ensure auditd service is enabled and running
+  service:
+    name: auditd
+    state: started
+    enabled: true

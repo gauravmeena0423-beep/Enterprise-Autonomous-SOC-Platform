@@ -1,0 +1,42 @@
+<!-- ============================================================================== -->
+<!-- SECTION 22: SECURITY AWARENESS & PHISHING SIMULATIONS                      -->
+<!-- ============================================================================== -->
+<div class="view-header">
+    <div class="title-area">
+        <h2>🎯 Section 22: Security Awareness & Phishing Simulations</h2>
+        <p>Employee phishing simulation campaigns, click-rate analytics, credential harvesting drills, and SOC reporting metrics.</p>
+    </div>
+    <div class="action-area">
+        <button class="btn btn-primary" style="background: #ff8c00; color: #000; font-weight: bold;" onclick="launchPhishingSimulation()">🚀 Launch Phishing Drill</button>
+    </div>
+</div>
+
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">ACTIVE CAMPAIGNS</div>
+        <div class="stat-value text-info" id="camp-count">2</div>
+        <div class="stat-subtext">Department Drills</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">AVG CLICK RATE</div>
+        <div class="stat-value text-warning" id="camp-click-rate">12.6%</div>
+        <div class="stat-subtext">Target: < 5%</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">REPORTED TO SOC RATE</div>
+        <div class="stat-value text-success" style="font-size: 1.1rem; margin-top: 5px;">66.9%</div>
+        <div class="stat-subtext">High Employee Awareness</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">CREDENTIAL HARVESTS</div>
+        <div class="stat-value text-danger" id="camp-creds">12</div>
+        <div class="stat-subtext">Mandatory Training Assigned</div>
+    </div>
+</div>
+
+<div class="card" style="padding: 20px;">
+    <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 15px;">📋 Simulated Campaign Analytics & Employee Readiness</h3>
+    <div id="camp-list" style="display: flex; flex-direction: column; gap: 15px;">
+        <div style="color: #64748b;">Loading campaign drills...</div>
+    </div>
+</div>

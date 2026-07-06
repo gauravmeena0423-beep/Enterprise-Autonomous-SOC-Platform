@@ -1,0 +1,47 @@
+<!-- ==============================================================================
+     ENTERPRISE SOC & DFIR PLATFORM — WAZUH CUSTOM SIEM RULES
+     ==============================================================================
+     Module: detections/wazuh/rule_01_custom_attack_rules.xml
+     Layer Mapping: Section 06 (SIEM Log Management) & Section 15 (SOAR Triggers)
+     Description: Custom Wazuh EDR rules mapping Suricata alerts and Sigma
+                  matches to Severity Levels 12 & 14 to invoke active response.
+     ============================================================================== -->
+
+<group name="enterprise_soc,custom_threat_rules,">
+  
+  <!-- Rule 100001: Suricata Critical Alert Ingestion -->
+  <rule id="100001" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">alert</field>
+    <field name="alert.severity">1</field>
+    <description>Suricata IDS detected a Level 1 Critical Network Attack: $(alert.signature)</description>
+    <mitre>
+      <id>T1046</id>
+      <id>T1071.001</id>
+    </mitre>
+    <group>network_ids,pci_dss_10.6.1,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <!-- Rule 100002: SSH Brute Force Escalation to SOAR Trigger -->
+  <rule id="100002" level="14" frequency="5" timeframe="60">
+    <if_matched_sid>5712</if_matched_sid>
+    <same_source_ip />
+    <description>CRITICAL: Multiple SSH Authentication Failures from $(srcip). Triggering SOAR Playbook PB-01.</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,soar_containment_trigger,</group>
+  </rule>
+
+  <!-- Rule 100003: YARA FIM Webshell Detection Trigger -->
+  <rule id="100003" level="14">
+    <if_sid>550</if_sid>
+    <match>Enterprise_SOC_PHP_ASPX_Webshell_Obfuscated</match>
+    <description>CRITICAL DFIR: YARA identified obfuscated Webshell signature in modified file: $(file)</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>syscheck,yara,soar_quarantine_trigger,</group>
+  </rule>
+
+</group>

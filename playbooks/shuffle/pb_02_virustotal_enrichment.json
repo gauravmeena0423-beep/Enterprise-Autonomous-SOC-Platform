@@ -1,0 +1,33 @@
+{
+  "id": "PB-002-VT-ENRICHMENT",
+  "name": "Automated Multi-Source Threat Intelligence Enrichment Pipeline",
+  "description": "Triggered when a new IOC (IP, Hash, or Domain) is detected across any endpoint or network layer.",
+  "version": "2.0.0",
+  "author": "Gaurav (Chief Security Architect)",
+  "actions": [
+    {
+      "id": "step_vt",
+      "name": "Query VirusTotal v3 Reputation API",
+      "endpoint": "https://www.virustotal.com/api/v3/ip_addresses/{{ioc_value}}",
+      "auth_header": "x-apikey: {{env.VIRUSTOTAL_API_KEY}}"
+    },
+    {
+      "id": "step_abuse",
+      "name": "Query AbuseIPDB v2 Confidence Score",
+      "endpoint": "https://api.abuseipdb.com/api/v2/check?ipAddress={{ioc_value}}",
+      "auth_header": "Key: {{env.ABUSEIPDB_API_KEY}}"
+    },
+    {
+      "id": "step_shodan",
+      "name": "Query Shodan Open Port & CVE Intelligence",
+      "endpoint": "https://api.shodan.io/shodan/host/{{ioc_value}}?key={{env.SHODAN_API_KEY}}"
+    },
+    {
+      "id": "step_aggregate",
+      "name": "Compile Consolidated Threat Risk Verdict",
+      "app": "SOC Engine (§16)",
+      "action": "calculate_threat_score",
+      "depends_on": ["step_vt", "step_abuse", "step_shodan"]
+    }
+  ]
+}

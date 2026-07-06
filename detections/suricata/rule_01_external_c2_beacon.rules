@@ -1,0 +1,20 @@
+# ==============================================================================
+# ENTERPRISE SOC & DFIR PLATFORM — SURICATA NETWORK IDS RULES
+# ==============================================================================
+# Module: detections/suricata/rule_01_external_c2_beacon.rules
+# Layer Mapping: Section 07 (Network Security Monitoring) & Section 01 (pfSense)
+# Description: Signatures for detecting Nmap SYN port scanning, Cobalt Strike
+#              HTTP/DNS C2 beacons, and TOR exit node traffic.
+# ==============================================================================
+
+# Rule 1: High-Speed SYN Port Scan Detection against Honeypot Grid (VM-03)
+alert tcp any any -> 192.168.10.101 any (msg:"SOC-IDS: High-Speed SYN Scan Detected Against Deception Grid"; flags:S,12; threshold: type threshold, track by_src, count 20, seconds 5; classtype:attempted-recon; sid:2000101; rev:1;)
+
+# Rule 2: Cobalt Strike / Metasploit HTTP C2 Beaconing Pattern
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"SOC-IDS: Potential Cobalt Strike HTTP C2 Beaconing Activity"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/submit.php?id="; fast_pattern; http.user_agent; content:"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"; classtype:trojan-activity; sid:2000102; rev:2;)
+
+# Rule 3: Known TOR Exit Node Ingress Traffic to Protected Cluster
+alert ip [185.220.101.45, 141.98.11.23, 193.32.162.10] any -> $HOME_NET any (msg:"SOC-IDS: Ingress Traffic from Known TOR Exit / Threat Intelligence Blacklist IP"; classtype:bad-unknown; sid:2000103; rev:1;)
+
+# Rule 4: Obfuscated DNS Tunneling / Exfiltration Attempt
+alert dns $HOME_NET any -> any 53 (msg:"SOC-IDS: Abnormal DNS Query Length — Potential DNS Exfiltration Tunnel"; dns.query; length:>64; content:".xyz"; nocase; classtype:attempted-recon; sid:2000104; rev:1;)

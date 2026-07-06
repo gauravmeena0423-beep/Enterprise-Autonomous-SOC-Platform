@@ -1,0 +1,116 @@
+<!-- ==============================================================================
+     SECTION 06 VIEW: SIEM & LOG MANAGEMENT (WAZUH & SECURITY ONION)
+     ==============================================================================
+     Interactive SIEM log search engine, EPS counters, and agent status.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-purple" style="margin-bottom: 8px;">Section 06 / Phase 03</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Central SIEM Telemetry &amp; Log Management</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Real-time Wazuh OpenSearch ingestion engine processing syslogs, FIM alerts, and auditd trails from all VMs.
+    </p>
+</div>
+
+<!-- SIEM Search Bar & Query Filter -->
+<div class="card" style="border-color: var(--accent-purple);">
+    <div class="card-header">
+        <h3>🔍 OpenSearch / Wazuh Log Investigation Console</h3>
+        <span class="badge badge-green">Ingestion Rate: 1,420 EPS</span>
+    </div>
+    <div style="display: flex; gap: 14px; align-items: center;">
+        <input type="text" id="sec06-query-input" class="form-control" style="flex: 1;" placeholder="Enter KQL / Lucene Query (e.g. rule.level >= 12 OR srcip: 185.220.101.45)..." value="rule.level >= 12 OR srcip: 185.220.101.45">
+        <button id="sec06-search-btn" class="btn btn-cyan" onclick="Section06Controller.searchLogs()">
+            ⚡ Search Ingested Logs
+        </button>
+    </div>
+</div>
+
+<!-- 3-Column SIEM Ingestion Stats -->
+<div class="grid-3" style="margin-bottom: 20px;">
+    <div class="card">
+        <div class="card-header">
+            <h3>📊 24-Hour Event Ingestion</h3>
+            <span class="badge badge-cyan">Index: wazuh-alerts*</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">TOTAL LOGS PROCESSED</div>
+            <div class="num cyan">122,688,000</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Peak ingestion velocity reached 3,850 EPS during simulated SSH attack campaigns.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>🛡️ Connected Wazuh Agents</h3>
+            <span class="badge badge-green">42 Active</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">HEALTHY AGENT COVERAGE</div>
+            <div class="num green">97.6%</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Monitoring Windows Server domain controllers, Ubuntu web targets, and T-Pot honeypots.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>🚨 Severity Alert Distribution</h3>
+            <span class="badge badge-red">3 P1 Critical</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">LEVEL 12+ ESCALATIONS</div>
+            <div class="num red">21 Alerts</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">All critical Level 14 alerts automatically invoked SOAR playbook containment within 1.5 seconds.</p>
+    </div>
+</div>
+
+<!-- Ingested Security Events Table -->
+<div class="card">
+    <div class="card-header">
+        <h3>📋 Live Ingested Security Events Stream</h3>
+        <button class="btn btn-orange" style="padding: 6px 12px; font-size: 0.8rem;" onclick="Section06Controller.refreshStream()">🔄 Refresh Stream</button>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>Timestamp (UTC)</th>
+                <th>Sensor / Agent Name</th>
+                <th>Rule ID</th>
+                <th>Description / Signature</th>
+                <th>Source IP</th>
+                <th>Severity</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="sec06-logs-tbody">
+            <tr>
+                <td style="font-family: monospace;">2026-07-04T22:14:02Z</td>
+                <td style="color: var(--accent-green); font-weight: 600;">suricata-eth0 (VM-01)</td>
+                <td><span class="nav-num">2000101</span></td>
+                <td>SOC-IDS: High-Speed SYN Scan Detected Against Deception Grid</td>
+                <td style="font-family: monospace; color: var(--accent-red);">185.220.101.45</td>
+                <td><span class="badge badge-red">CRITICAL</span></td>
+                <td><button class="btn btn-red" style="padding: 4px 8px; font-size: 0.75rem;" onclick="switchTab('12'); Section12Controller.prefillIP('185.220.101.45');">Ban (§12)</button></td>
+            </tr>
+            <tr>
+                <td style="font-family: monospace;">2026-07-04T22:10:15Z</td>
+                <td style="color: var(--accent-orange); font-weight: 600;">wazuh-agent-tpot (VM-03)</td>
+                <td><span class="nav-num">100003</span></td>
+                <td>CRITICAL DFIR: YARA identified obfuscated Webshell signature in /var/www/html/shell.php</td>
+                <td style="font-family: monospace; color: var(--accent-orange);">141.98.11.23</td>
+                <td><span class="badge badge-purple">LEVEL 14</span></td>
+                <td><button class="btn btn-cyan" style="padding: 4px 8px; font-size: 0.75rem;" onclick="switchTab('16');">Enrich (§16)</button></td>
+            </tr>
+            <tr>
+                <td style="font-family: monospace;">2026-07-04T21:55:00Z</td>
+                <td style="color: var(--accent-purple); font-weight: 600;">wazuh-manager (VM-02)</td>
+                <td><span class="nav-num">5712</span></td>
+                <td>SSHD: Multiple authentication failures for user 'root' from 103.208.220.12</td>
+                <td style="font-family: monospace; color: var(--accent-red);">103.208.220.12</td>
+                <td><span class="badge badge-orange">LEVEL 10</span></td>
+                <td><button class="btn btn-red" style="padding: 4px 8px; font-size: 0.75rem;" onclick="switchTab('12'); Section12Controller.prefillIP('103.208.220.12');">Ban (§12)</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

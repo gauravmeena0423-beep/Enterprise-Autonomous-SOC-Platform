@@ -1,0 +1,45 @@
+<!-- ============================================================================== -->
+<!-- SECTION 18: EMAIL SECURITY & PHISHING DEFENSE                              -->
+<!-- ============================================================================== -->
+<div class="view-header">
+    <div class="title-area">
+        <h2>📧 Section 18: Email Security & Phishing Defense</h2>
+        <p>SPF/DKIM/DMARC authentication check, lookalike domain detection, malicious attachment sandbox, and URL defanging.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-success">MAIL RADAR ACTIVE</span>
+        <button class="btn btn-outline" onclick="loadEmailSecurity()">🔄 Refresh Inbox Radar</button>
+    </div>
+</div>
+
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">MONITORED EMAILS</div>
+        <div class="stat-value text-info" id="eml-count">3</div>
+        <div class="stat-subtext">24H Ingested Stream</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">PHISHING THREATS BLOCKED</div>
+        <div class="stat-value text-danger" id="eml-phish-count">2</div>
+        <div class="stat-subtext">SPF / DKIM Spoofs Contained</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">URL DEFANGING ENGINE</div>
+        <div class="stat-value text-accent" style="font-size: 1.1rem; margin-top: 5px;">Active Inline</div>
+        <div class="stat-subtext">Zero-Click Protection</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">DMARC POLICY</div>
+        <div class="stat-value text-success" style="font-size: 1.1rem; margin-top: 5px;">p=reject</div>
+        <div class="stat-subtext">Strict Enforcement</div>
+    </div>
+</div>
+
+<div class="grid-2" style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+    <div class="card" style="padding: 20px;">
+        <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 15px;">📥 Live Inbox Threat Radar & Authentication Status</h3>
+        <div id="eml-list" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="color: #64748b;">Loading email security radar...</div>
+        </div>
+    </div>
+</div>

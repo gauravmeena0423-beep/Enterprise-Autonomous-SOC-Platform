@@ -1,0 +1,124 @@
+<!-- ==============================================================================
+     SECTION 14 VIEW: DECEPTION TECHNOLOGY & HONEYPOT GRID (VM-03)
+     ==============================================================================
+     Interactive T-Pot attack map, Cowrie SSH password captures, and honeypot stats.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-orange" style="margin-bottom: 8px;">Section 14 / Phase 07</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Deception Technology &amp; Honeypot Grid (VM-03)</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Multi-service T-Pot honeypots (Cowrie SSH, Dionaea SMB, ElasticPot) capturing live attacker payloads and credentials.
+    </p>
+</div>
+
+<!-- 4-Column Honeypot Telemetry Stats -->
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="stat-box">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">ACTIVE HONEYPOT SENSORS</div>
+        <div class="num orange">8 / 8</div>
+    </div>
+    <div class="stat-box">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">CAPTURED ATTACKS (24H)</div>
+        <div class="num red">45,210</div>
+    </div>
+    <div class="stat-box">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">UNIQUE ATTACKER IPS</div>
+        <div class="num cyan">1,842</div>
+    </div>
+    <div class="stat-box">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">ZERO-DAY PAYLOADS</div>
+        <div class="num purple">14 Files</div>
+    </div>
+</div>
+
+<!-- 2-Column Grid: Live Attack Stream & Captured Passwords -->
+<div class="grid-2">
+    <!-- Live Cowrie SSH Login Attempts -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🪤 Cowrie SSH Honeypot Captured Credentials</h3>
+            <span class="badge badge-red">Live Interception</span>
+        </div>
+        <table class="soc-table">
+            <thead>
+                <tr>
+                    <th>Attacker IP</th>
+                    <th>Target User</th>
+                    <th>Captured Password</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-family: monospace; color: var(--accent-red);">185.220.101.45</td>
+                    <td><code>root</code></td>
+                    <td style="font-family: monospace; color: var(--accent-orange);">P@ssw0rd123!</td>
+                    <td><button class="btn btn-red" style="padding: 4px 8px; font-size: 0.75rem;" onclick="switchTab('12'); Section12Controller.prefillIP('185.220.101.45');">Ban (§12)</button></td>
+                </tr>
+                <tr>
+                    <td style="font-family: monospace; color: var(--accent-orange);">141.98.11.23</td>
+                    <td><code>admin</code></td>
+                    <td style="font-family: monospace; color: var(--accent-orange);">admin8888</td>
+                    <td><button class="btn btn-cyan" style="padding: 4px 8px; font-size: 0.75rem;" onclick="switchTab('16');">Enrich (§16)</button></td>
+                </tr>
+                <tr>
+                    <td style="font-family: monospace; color: var(--accent-orange);">193.32.162.10</td>
+                    <td><code>ubuntu</code></td>
+                    <td style="font-family: monospace; color: var(--accent-orange);">12345678</td>
+                    <td><button class="btn btn-red" style="padding: 4px 8px; font-size: 0.75rem;" onclick="switchTab('12'); Section12Controller.prefillIP('193.32.162.10');">Ban (§12)</button></td>
+                </tr>
+                <tr>
+                    <td style="font-family: monospace; color: var(--accent-orange);">45.133.1.88</td>
+                    <td><code>oracle</code></td>
+                    <td style="font-family: monospace; color: var(--accent-orange);">password</td>
+                    <td><button class="btn btn-cyan" style="padding: 4px 8px; font-size: 0.75rem;" onclick="switchTab('16');">Enrich (§16)</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Honeypot Service Status & Port Map -->
+    <div class="card">
+        <div class="card-header">
+            <h3>⚙️ Active Deception Services on VM-03 (192.168.10.101)</h3>
+            <span class="badge badge-green">T-Pot Engine Online</span>
+        </div>
+        <table class="soc-table">
+            <thead>
+                <tr>
+                    <th>Service Name</th>
+                    <th>Emulated Protocol / Port</th>
+                    <th>Targeted Attack Vector</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent-cyan);">Cowrie</td>
+                    <td>SSH / TCP 2222 (mapped to 22)</td>
+                    <td>SSH Brute Force &amp; Shell Script Download</td>
+                    <td><span class="badge badge-green">ACTIVE</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent-orange);">Dionaea</td>
+                    <td>SMB / TCP 445, FTP / TCP 21</td>
+                    <td>WannaCry / EternalBlue Ransomware Spreading</td>
+                    <td><span class="badge badge-green">ACTIVE</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent-purple);">ElasticPot</td>
+                    <td>HTTP / TCP 9200</td>
+                    <td>Elasticsearch RCE Exploitation Attempts</td>
+                    <td><span class="badge badge-green">ACTIVE</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent-green);">Suricata-IDS</td>
+                    <td>SPAN / Mirror Interface</td>
+                    <td>Full Packet Capture &amp; Network IDS Signatures</td>
+                    <td><span class="badge badge-green">ACTIVE</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

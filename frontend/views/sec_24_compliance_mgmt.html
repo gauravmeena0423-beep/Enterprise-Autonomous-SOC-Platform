@@ -1,0 +1,72 @@
+<!-- ============================================================================== -->
+<!-- SECTION 24: COMPLIANCE & GOVERNANCE (CIS BENCHMARKS / OS AUDIT)              -->
+<!-- ============================================================================== -->
+
+<div class="view-header">
+    <div class="title-area">
+        <h2>🏛️ Section 24: Compliance & Governance (CIS Benchmarks)</h2>
+        <p>Automated Windows OS hardening verification, account policy enforcement, and CIS Level 1/2 benchmarking.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-success" id="cis-grade-badge">AUDIT PASS (A-)</span>
+        <button class="btn btn-outline" onclick="runCISComplianceScan()">⚡ Re-Run Hardening Audit</button>
+    </div>
+</div>
+
+<!-- CIS Health Summary Grid -->
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">HARDENING SCORE</div>
+        <div class="stat-value text-accent" id="cis-score-val">92%</div>
+        <div class="stat-subtext">CIS Enterprise Benchmark</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">PASSED CONTROLS</div>
+        <div class="stat-value text-success" id="cis-passed-val">5</div>
+        <div class="stat-subtext">Strictly Enforced</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">WARNING / ACTION REQUIRED</div>
+        <div class="stat-value text-warning" id="cis-warning-val">1</div>
+        <div class="stat-subtext">Minor Hardening Gap</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">CRITICAL FAILURES</div>
+        <div class="stat-value text-danger" id="cis-failed-val">0</div>
+        <div class="stat-subtext">No High-Risk Vulnerabilities</div>
+    </div>
+</div>
+
+<!-- CIS Controls Table -->
+<div class="card" style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3 style="color: #fff; font-size: 1.1rem;">📋 CIS Microsoft Windows 11 Enterprise Benchmark v3.0 Controls</h3>
+        <span style="font-size: 0.8rem; color: #00f0ff;">● Automated Registry & GPO Scanner</span>
+    </div>
+    
+    <div class="table-container" style="max-height: 480px; overflow-y: auto;">
+        <table class="data-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid #334155; color: #94a3b8; font-size: 0.8rem;">
+                    <th style="padding: 10px;">CONTROL ID</th>
+                    <th style="padding: 10px;">CONTROL TITLE</th>
+                    <th style="padding: 10px;">CATEGORY</th>
+                    <th style="padding: 10px;">SEVERITY</th>
+                    <th style="padding: 10px;">STATUS</th>
+                    <th style="padding: 10px;">REMEDIATION ADVICE / DETAILS</th>
+                </tr>
+            </thead>
+            <tbody id="cis-benchmarks-tbody" style="font-size: 0.85rem;">
+                <tr><td colspan="6" style="text-align: center; padding: 20px; color: #64748b;">Loading compliance benchmarks...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Compliance Explanatory Panel -->
+<div class="card" style="margin-top: 20px; padding: 20px; background: #131c2e; border: 1px solid #1e293b;">
+    <h4 style="color: #00f0ff; margin: 0 0 10px 0;">🛡️ Why is OS Hardening Audit Crucial for Personal Monitoring?</h4>
+    <p style="color: #cbd5e1; font-size: 0.85rem; line-height: 1.5; margin: 0;">
+        Even with advanced network firewalls and SIEM logging, an unhardened operating system is vulnerable to local privilege escalation, unauthorized RDP connections, and USB drive malware auto-execution. Our built-in CIS benchmark engine verifies that your Windows Defender real-time protection, UAC prompts, guest account locks, and firewall rules are actively securing your hardware without degradation.
+    </p>
+</div>

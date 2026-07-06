@@ -1,0 +1,94 @@
+<!-- ============================================================================== -->
+<!-- SECTION 19: DATA LOSS PREVENTION (DLP) & PRIVACY LEAK SCANNER             -->
+<!-- ============================================================================== -->
+
+<div class="view-header">
+    <div class="title-area">
+        <h2>🔒 Section 19: Data Loss Prevention (DLP) & Privacy Scanner</h2>
+        <p>Real-time inspection of code snippets, config files, and pasteboard data to prevent API key and PII exfiltration.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-success">DLP ENGINE ACTIVE</span>
+        <button class="btn btn-outline" onclick="loadDLPData()">🔄 Refresh DLP Stats</button>
+    </div>
+</div>
+
+<!-- DLP Health Summary Grid -->
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">ACTIVE DLP RULES</div>
+        <div class="stat-value text-info" id="dlp-rules-count">5</div>
+        <div class="stat-subtext">Regex & Entropy Engine</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">LEAKS PREVENTED</div>
+        <div class="stat-value text-success" id="dlp-leaks-count">138</div>
+        <div class="stat-subtext">Blocked Exfiltration attempts</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">INSPECTION MODE</div>
+        <div class="stat-value text-accent" style="font-size: 1.1rem; margin-top: 5px;">Real-Time Inline</div>
+        <div class="stat-subtext">Pasteboard & Memory Guard</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">QUARANTINE VAULT</div>
+        <div class="stat-value text-warning" style="font-size: 1.1rem; margin-top: 5px;">AES-256 Encrypted</div>
+        <div class="stat-subtext">Zero-Leak Guarantee</div>
+    </div>
+</div>
+
+<!-- Main Section: Live Secret Scanner & Active DLP Pattern Vault -->
+<div class="grid-3" style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    
+    <!-- Left Column: Live Secret & PII Scanner Tester -->
+    <div class="card" style="padding: 20px;">
+        <h3 style="margin-bottom: 15px; color: #00f0ff; font-size: 1.1rem;">⚡ Live Secret & PII Leak Scanner</h3>
+        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 15px;">Paste any code snippet, configuration text, API key, or credit card number below to test if our inline DLP engine catches and blocks the leak.</p>
+        
+        <form id="dlp-scan-form" onsubmit="submitDLPScan(event)">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 6px;">Input Text / Code Payload to Inspect:</label>
+                <textarea id="dlp-payload-input" rows="6" placeholder="Paste dummy AWS key (e.g. AKIAIOSFODNN7EXAMPLE), GitHub token (ghp_xxx), or credit card number to test DLP inspection..." required style="width: 100%; padding: 10px; background: #0b111e; color: #00f0ff; border: 1px solid #334155; border-radius: 4px; font-family: Consolas; font-size: 0.85rem; resize: vertical;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <button type="button" class="btn btn-outline" style="font-size: 0.8rem; padding: 6px 10px;" onclick="insertDummyLeak('aws')">⚡ Insert AWS Key</button>
+                <button type="button" class="btn btn-outline" style="font-size: 0.8rem; padding: 6px 10px;" onclick="insertDummyLeak('gh')">⚡ Insert GitHub PAT</button>
+                <button type="button" class="btn btn-outline" style="font-size: 0.8rem; padding: 6px 10px;" onclick="insertDummyLeak('cc')">⚡ Insert Credit Card</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: bold; background: #ff0055; color: #fff; border: none; cursor: pointer;">
+                🔒 Execute Inline DLP Scan
+            </button>
+        </form>
+
+        <!-- DLP Scan Results Display Box -->
+        <div id="dlp-scan-results" style="margin-top: 15px; display: none; padding: 15px; border-radius: 6px; background: #0b111e; border: 1px solid #334155;"></div>
+    </div>
+
+    <!-- Right Column: Active DLP Pattern Vault Table -->
+    <div class="card" style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="color: #fff; font-size: 1.1rem;">📋 Active DLP Regex & Pattern Vault</h3>
+            <span style="font-size: 0.8rem; color: #00e87a;">● Continuous Inspection</span>
+        </div>
+        
+        <div class="table-container" style="max-height: 420px; overflow-y: auto;">
+            <table class="data-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #334155; color: #94a3b8; font-size: 0.8rem;">
+                        <th style="padding: 10px;">ID</th>
+                        <th style="padding: 10px;">RULE NAME</th>
+                        <th style="padding: 10px;">SEVERITY</th>
+                        <th style="padding: 10px;">ENFORCED ACTION</th>
+                        <th style="padding: 10px;">BLOCKED COUNT</th>
+                    </tr>
+                </thead>
+                <tbody id="dlp-rules-tbody" style="font-size: 0.85rem;">
+                    <tr><td colspan="5" style="text-align: center; padding: 20px; color: #64748b;">Loading DLP rules...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

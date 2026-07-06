@@ -1,0 +1,55 @@
+{
+  "name": "PB-02: Wazuh Endpoint Quarantine & DFIR Snapshot",
+  "description": "Automated response triggered upon YARA webshell detection or FIM alert. Isolates the endpoint network interface from the production VLAN while preserving management access for DFIR triage.",
+  "version": "v2.0-PROD",
+  "author": "Enterprise SOC & DFIR Orchestration Team",
+  "tags": ["SOAR", "Wazuh", "DFIR", "Endpoint-Quarantine", "FIM"],
+  "triggers": [
+    {
+      "id": "trigger_yara_fim",
+      "name": "YARA Webshell / FIM Trigger",
+      "type": "WEBHOOK",
+      "status": "ACTIVE",
+      "config": {
+        "listen_port": 5002,
+        "endpoint": "/webhook/dfir_quarantine"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "act_01_isolate_host",
+      "name": "Step 1: Execute Network Isolation via Wazuh Agent",
+      "app": "Wazuh_Manager_API",
+      "action": "RUN_ACTIVE_RESPONSE",
+      "parameters": {
+        "agent_id": "{{trigger_yara_fim.data.agent.id}}",
+        "command": "host-isolate",
+        "custom_args": ["--allow-mgmt-ip", "192.168.10.100"]
+      },
+      "next_node_id": "act_02_memory_snapshot"
+    },
+    {
+      "id": "act_02_memory_snapshot",
+      "name": "Step 2: Trigger Live DFIR Memory & Log Triage Snapshot",
+      "app": "DFIR_Triage_Collector",
+      "action": "COLLECT_ARTIFACTS",
+      "parameters": {
+        "target_ip": "{{trigger_yara_fim.data.agent.ip}}",
+        "artifacts": ["process_list", "network_connections", "modified_files_hash", "system_logs"],
+        "output_path": "/mnt/dfir_evidence/case_{{trigger_yara_fim.data.id}}/"
+      },
+      "next_node_id": "act_03_notify_analyst"
+    },
+    {
+      "id": "act_03_notify_analyst",
+      "name": "Step 3: Alert SOC Level 2 Analyst Desk",
+      "app": "Slack_Teams_Notifier",
+      "action": "SEND_CRITICAL_ALERT",
+      "parameters": {
+        "channel": "#soc-incident-response",
+        "message": "🚨 [DFIR QUARANTINE EXECUTED] Host {{trigger_wazuh_webhook_01.data.agent.name}} isolated due to YARA webshell detection. Evidence saved to DFIR storage repository."
+      }
+    }
+  ]
+}

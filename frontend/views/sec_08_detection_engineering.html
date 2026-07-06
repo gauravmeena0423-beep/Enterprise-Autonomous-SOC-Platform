@@ -1,0 +1,87 @@
+<!-- ==============================================================================
+     SECTION 08 VIEW: DETECTION ENGINEERING & THREAT HUNTING
+     ==============================================================================
+     Interactive Sigma/YARA rule builder, MITRE ATT&CK heatmap, and test alert generator.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-red" style="margin-bottom: 8px;">Section 08 / Phase 04</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Detection Engineering &amp; Threat Hunting Workspace</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Develop, test, and deploy Sigma rules, YARA signatures, and Suricata network IDS rules mapped to MITRE ATT&amp;CK.
+    </p>
+</div>
+
+<!-- Rule Builder & Tester Card -->
+<div class="card" style="border-color: var(--accent-red);">
+    <div class="card-header">
+        <h3>📝 Sigma / YARA Rule Compiler &amp; Validator</h3>
+        <span class="badge badge-green">Engine: Sigma v2.4 / YARA v4.3</span>
+    </div>
+    <div class="form-group">
+        <label>Select Detection Rule to Inspect / Edit</label>
+        <select id="sec08-rule-select" class="form-control" onchange="Section08Controller.loadRulePreview()">
+            <option value="sigma_ssh">Sigma: High-Frequency Linux SSH Brute Force (T1110.001)</option>
+            <option value="sigma_pwsh">Sigma: Obfuscated PowerShell Command Execution (T1059.001)</option>
+            <option value="yara_webshell">YARA: PHP/ASPX Obfuscated Webshell &amp; Memory Injection (T1505.003)</option>
+            <option value="suricata_c2">Suricata: Cobalt Strike HTTP C2 Beaconing &amp; SYN Scan (T1071.001)</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Rule Definition Code (YAML / YARA Syntax)</label>
+        <pre id="sec08-rule-code" style="background: #090d14; padding: 16px; border-radius: 6px; border: 1px solid var(--border-color); color: #00d4ff; font-family: monospace; font-size: 0.82rem; overflow-x: auto; max-height: 250px;">
+title: High-Frequency Linux SSH Brute Force Authentication Attempt
+id: 9b8c7f6e-5a4b-3c2d-1e0f-9a8b7c6d5e4f
+level: critical
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    message|contains: 'Failed password for'
+  condition: selection | count() > 5 within 60s
+        </pre>
+    </div>
+    <div style="display: flex; gap: 14px;">
+        <button class="btn btn-red" onclick="Section08Controller.simulateAlertTrigger()">⚡ Simulate Rule Alert Trigger</button>
+        <button class="btn btn-cyan" onclick="Section08Controller.validateSyntax()">✅ Validate Rule Syntax</button>
+    </div>
+</div>
+
+<!-- MITRE ATT&CK Tactical Coverage Matrix -->
+<div class="card">
+    <div class="card-header">
+        <h3>🎯 MITRE ATT&amp;CK Enterprise Tactical Coverage Matrix</h3>
+        <span class="badge badge-purple">84 Active Rules</span>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>Reconnaissance</th>
+                <th>Initial Access</th>
+                <th>Execution</th>
+                <th>Persistence</th>
+                <th>Defense Evasion</th>
+                <th>Command &amp; Control</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="badge badge-orange" style="display:block; margin-bottom:4px;">T1046</span>Active Scanning</td>
+                <td><span class="badge badge-red" style="display:block; margin-bottom:4px;">T1190</span>Exploit Public App</td>
+                <td><span class="badge badge-red" style="display:block; margin-bottom:4px;">T1059.001</span>PowerShell</td>
+                <td><span class="badge badge-purple" style="display:block; margin-bottom:4px;">T1505.003</span>Webshell</td>
+                <td><span class="badge badge-orange" style="display:block; margin-bottom:4px;">T1027</span>Obfuscation</td>
+                <td><span class="badge badge-red" style="display:block; margin-bottom:4px;">T1071.001</span>Web Protocols</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-cyan" style="display:block; margin-bottom:4px;">T1595</span>Active Scan IP</td>
+                <td><span class="badge badge-orange" style="display:block; margin-bottom:4px;">T1133</span>External Remote Service</td>
+                <td><span class="badge badge-cyan" style="display:block; margin-bottom:4px;">T1059.004</span>Unix Shell</td>
+                <td><span class="badge badge-cyan" style="display:block; margin-bottom:4px;">T1053</span>Scheduled Task</td>
+                <td><span class="badge badge-red" style="display:block; margin-bottom:4px;">T1070</span>Indicator Removal</td>
+                <td><span class="badge badge-purple" style="display:block; margin-bottom:4px;">T1572</span>Protocol Tunneling</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

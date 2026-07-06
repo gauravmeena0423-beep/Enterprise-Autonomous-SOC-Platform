@@ -1,0 +1,43 @@
+<!-- ============================================================================== -->
+<!-- SECTION 20: OPERATIONAL TECHNOLOGY (OT) & IOT SECURITY                     -->
+<!-- ============================================================================== -->
+<div class="view-header">
+    <div class="title-area">
+        <h2>🏭 Section 20: Operational Technology (OT) & IoT Security</h2>
+        <p>Scanning local WiFi routers, smart cameras, network printers, PLCs, and Modbus/SCADA industrial protocols.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-warning">IOT RADAR SCANNING</span>
+        <button class="btn btn-outline" onclick="loadOTSecurity()">🔄 Refresh Network Scanner</button>
+    </div>
+</div>
+
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">DISCOVERED IOT / OT</div>
+        <div class="stat-value text-info" id="iot-count">4</div>
+        <div class="stat-subtext">Local Subnet Devices</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">CRITICAL VULNERABILITIES</div>
+        <div class="stat-value text-danger" id="iot-vuln-count">2</div>
+        <div class="stat-subtext">Telnet / UPnP Open</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">SCADA / PLC PROTOCOLS</div>
+        <div class="stat-value text-accent" style="font-size: 1.1rem; margin-top: 5px;">Modbus TCP / S7</div>
+        <div class="stat-subtext">Air-Gapped VLAN Watch</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">FIRMWARE HEALTH</div>
+        <div class="stat-value text-warning" style="font-size: 1.1rem; margin-top: 5px;">50% Outdated</div>
+        <div class="stat-subtext">Patching Recommended</div>
+    </div>
+</div>
+
+<div class="card" style="padding: 20px;">
+    <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 15px;">📡 Local IoT & Industrial Device Registry</h3>
+    <div id="iot-list" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="color: #64748b;">Loading IoT device discovery...</div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+# ==============================================================================
+# ENTERPRISE SOC & DFIR PLATFORM — SURICATA CUSTOM EDGE DROP & ALERT RULES
+# ==============================================================================
+# File: vm1_firewall_edge/suricata_ids/rules/local.rules
+# Target Layer: Section 07 (NSM) & Section 08 (Detection Engineering)
+# Description: High-priority custom inline IPS rules enforced at VM1 perimeter.
+# ==============================================================================
+
+# 1. SSH Brute Force Detection & Drop (T1110.001)
+drop tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"[SOC-IPS] SSH Brute Force Attempt Exceeded Threshold - Ingress Dropped"; flow:to_server,established; flags:S; threshold:type threshold, track by_src, count 5, seconds 30; classtype:attempted-admin; sid:2026001; rev:1;)
+
+# 2. Obfuscated PowerShell Command via HTTP C2 (T1059.001)
+alert http $HOME_NET any -> $EXTERNAL_NET $HTTP_PORTS (msg:"[SOC-ALERT] Suspicious Base64 PowerShell Execution in HTTP User-Agent / URI"; content:"powershell"; nocase; http_uri; pcre:"/(-Enc|-EncodedCommand)\s+[A-Za-z0-9\+\/]{20,}/i"; classtype:trojan-activity; sid:2026002; rev:1;)
+
+# 3. Cobalt Strike C2 Beaconing Pattern (T1071.001)
+drop http $HOME_NET any -> $EXTERNAL_NET any (msg:"[SOC-IPS] Cobalt Strike Malleable C2 Beacon Ingress Dropped"; flow:to_server,established; content:"/submit.php?id="; http_uri; content:"User-Agent|3a| Mozilla/5.0 (Windows NT 10.0; Win64; x64) compatible"; http_header; classtype:command-and-control; sid:2026003; rev:1;)
+
+# 4. Apache Log4j RCE Exploitation Attempt (CVE-2021-44228)
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"[SOC-IPS] Apache Log4j JNDI RCE Exploitation Attempt Dropped"; content:"${jndi:"; nocase; fast_pattern; classtype:attempted-admin; sid:2026004; rev:2;)
+
+# 5. DNS Tunneling / Exfiltration Detection (T1071.004)
+alert dns $HOME_NET any -> $EXTERNAL_NET 53 (msg:"[SOC-ALERT] High Entropy Abnormal DNS Query Length - Possible DNS Tunneling Exfiltration"; dns.query; length:>65; pcre:"/^[a-zA-Z0-9\+\/]{40,}\./"; classtype:bad-unknown; sid:2026005; rev:1;)

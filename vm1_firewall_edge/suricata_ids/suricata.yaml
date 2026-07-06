@@ -1,0 +1,93 @@
+%YAML 1.1
+---
+# ==============================================================================
+# ENTERPRISE SOC & DFIR PLATFORM — SURICATA 7.x INLINE IDS/IPS CONFIGURATION
+# ==============================================================================
+# File: vm1_firewall_edge/suricata_ids/suricata.yaml
+# Target Layer: Section 07 (Network Security Monitoring) & Section 08 (Detections)
+# Description: Production configuration for 10Gbps inline packet filtering,
+#              Eve JSON log generation, and custom rule inclusion.
+# ==============================================================================
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.10.0/24, 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12]"
+    EXTERNAL_NET: "!$HOME_NET"
+    HTTP_SERVERS: "$HOME_NET"
+    SMTP_SERVERS: "$HOME_NET"
+    SQL_SERVERS: "$HOME_NET"
+    DNS_SERVERS: "$HOME_NET"
+
+  port-groups:
+    HTTP_PORTS: "80"
+    HTTPS_PORTS: "443"
+    SSH_PORTS: "22"
+    DNS_PORTS: "53"
+
+default-log-dir: /var/log/suricata/
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            payload: yes
+            payload-printable: yes
+            packet: yes
+            http-body: yes
+            metadata: yes
+        - http:
+            extended: yes
+        - dns:
+            query: yes
+            answer: yes
+        - tls:
+            extended: yes
+        - files:
+            force-magic: yes
+        - ssh
+        - flow
+        - anomaly
+
+  - syslog:
+      enabled: yes
+      facility: local1
+      format: "[%i] <%d> -- "
+      level: Info
+
+af-packet:
+  - interface: em0
+    threads: auto
+    cluster-id: 99
+    cluster-type: cluster_flow
+    defrag: yes
+    use-mmap: yes
+    tpacket-v3: yes
+    ring-size: 65536
+
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+    tls:
+      enabled: yes
+    dns:
+      global-memcap: 32mb
+      state-memcap: 16mb
+    ssh:
+      enabled: yes
+    smb:
+      enabled: yes
+    ftp:
+      enabled: yes
+
+default-rule-path: /etc/suricata/rules
+rule-files:
+  - suricata.rules
+  - /root/soc/detections/suricata/local.rules
+  - /usr/local/etc/suricata/rules/emerging-threats.rules
+
+classification-file: /etc/suricata/classification.config
+reference-config-file: /etc/suricata/reference.config

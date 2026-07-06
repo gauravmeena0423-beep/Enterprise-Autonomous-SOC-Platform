@@ -1,0 +1,71 @@
+# ==============================================================================
+# ENTERPRISE SOC & DFIR PLATFORM — GIT IGNORE POLICIES
+# ==============================================================================
+# Prevent API keys, secrets, virtual environments, and logs from GitHub upload
+# ==============================================================================
+
+# Secrets & Environment Variables (NEVER UPLOAD API KEYS!)
+.env
+*.env
+backend/.env
+*.secret
+*.key
+*.pem
+*.pkcs12
+secrets.json
+config_secrets.py
+
+# Python Virtual Environments & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+env/
+ENV/
+.venv/
+
+# Log Files & Runtime Data
+*.log
+eve.json
+*.sqlite3
+*.db
+/var/log/
+/logs/
+/backend/logs/
+/frontend/logs/
+*.pid
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+
+# Temporary & Test Archives
+*.tar.gz
+*.zip
+*.iso
+*.vmdk
+*.ova
+*.vdi

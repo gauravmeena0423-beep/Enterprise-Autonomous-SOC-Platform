@@ -1,0 +1,78 @@
+<!-- ============================================================================== -->
+<!-- SECTION 15: INSIDER THREAT & UEBA (USER & ENTITY BEHAVIOR ANALYTICS)        -->
+<!-- ============================================================================== -->
+
+<div class="view-header">
+    <div class="title-area">
+        <h2>👤 Section 15: Insider Threat & UEBA (User Behavior Analytics)</h2>
+        <p>Continuous monitoring of Windows account login patterns, privilege escalations, after-hours activity, and mass file operations.</p>
+    </div>
+    <div class="action-area">
+        <span class="badge badge-warning" id="ueba-status-badge">UEBA RADAR ACTIVE</span>
+        <button class="btn btn-primary" style="background: #ff0055; border: none; color: #fff; font-weight: bold;" onclick="triggerUEBAAnomaly()">🚨 Trigger Simulated Privilege Alert</button>
+    </div>
+</div>
+
+<!-- UEBA Stats Grid -->
+<div class="grid-4" style="margin-bottom: 20px;">
+    <div class="card stat-card">
+        <div class="stat-label">MONITORED ENTITIES</div>
+        <div class="stat-value text-info" id="ueba-users-count">4</div>
+        <div class="stat-subtext">Local & Domain Accounts</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">HIGH RISK ACCOUNTS</div>
+        <div class="stat-value text-danger" id="ueba-high-risk-count">1</div>
+        <div class="stat-subtext">Score > 70/100</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">BEHAVIORAL ANOMALIES (7D)</div>
+        <div class="stat-value text-warning" id="ueba-anomalies-count">3</div>
+        <div class="stat-subtext">AI Baseline Deviations</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">EXFILTRATION RADAR</div>
+        <div class="stat-value text-success" style="font-size: 1.1rem; margin-top: 5px;">Armed & Guarding</div>
+        <div class="stat-subtext">USB & Mass Copy Watch</div>
+    </div>
+</div>
+
+<div class="grid-3" style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    
+    <!-- Left Column: User Risk Scorecard Table -->
+    <div class="card" style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="color: #fff; font-size: 1.1rem;">📊 User Risk Scorecard & Account Baselines</h3>
+            <span style="font-size: 0.8rem; color: #00f0ff;">● Live Windows AD / Local Sync</span>
+        </div>
+        
+        <div class="table-container" style="max-height: 420px; overflow-y: auto;">
+            <table class="data-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #334155; color: #94a3b8; font-size: 0.8rem;">
+                        <th style="padding: 10px;">USER / ENTITY</th>
+                        <th style="padding: 10px;">ROLE</th>
+                        <th style="padding: 10px;">RISK SCORE</th>
+                        <th style="padding: 10px;">BEHAVIORAL STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="ueba-users-tbody" style="font-size: 0.85rem;">
+                    <tr><td colspan="4" style="text-align: center; padding: 20px; color: #64748b;">Loading UEBA accounts...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Right Column: Live Behavioral Anomaly Timeline -->
+    <div class="card" style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="color: #fff; font-size: 1.1rem;">🚨 Live Insider Threat & Anomaly Timeline</h3>
+            <button class="btn btn-outline" style="font-size: 0.75rem; padding: 4px 8px;" onclick="loadUEBAData()">🔄 Refresh</button>
+        </div>
+        
+        <div id="ueba-anomalies-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 420px; overflow-y: auto;">
+            <div style="color: #64748b; font-size: 0.85rem;">Loading recent behavioral anomalies...</div>
+        </div>
+    </div>
+
+</div>

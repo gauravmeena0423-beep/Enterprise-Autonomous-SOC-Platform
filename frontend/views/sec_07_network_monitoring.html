@@ -1,0 +1,78 @@
+<!-- ==============================================================================
+     SECTION 07 VIEW: NETWORK SECURITY MONITORING (NSM) & SURVEILLANCE RADAR
+     ==============================================================================
+     Live surveillance of open listening TCP/UDP sockets and active internet
+     connections with instant threat enrichment and blocking.
+     ============================================================================== -->
+
+<div class="module-header" style="margin-bottom: 24px;">
+    <span class="badge badge-purple" style="margin-bottom: 8px;">Section 07 / Network Surveillance</span>
+    <h1 style="font-size: 1.8rem; color: #fff;">Real-Time Host Network Sockets &amp; Active Connections</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+        Continuous monitoring of all listening ports and outbound internet sessions from your personal Windows machine.
+    </p>
+</div>
+
+<!-- 3-Column Network Radar Stats -->
+<div class="grid-3" style="margin-bottom: 20px;">
+    <div class="card">
+        <div class="card-header">
+            <h3>🌐 Listening TCP/UDP Sockets</h3>
+            <span class="badge badge-green">Host Firewall</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">ACTIVE SERVER PORTS</div>
+            <div id="sec07-listen-count" class="num green">12 Ports</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Monitoring local web servers, API sockets (Port 5000), and system services.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>🌍 Outbound Internet Sessions</h3>
+            <span class="badge badge-cyan">Active Sockets</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">ESTABLISHED CONNECTIONS</div>
+            <div id="sec07-est-count" class="num cyan">24 Sessions</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Tracking web browsers, background updater threads, and API webhooks.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>🚨 Foreign / Untrusted IPs</h3>
+            <span class="badge badge-red">Surveillance Radar</span>
+        </div>
+        <div class="stat-box" style="margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">SUSPICIOUS REMOTE HOSTS</div>
+            <div id="sec07-alert-count" class="num red">0 Detected</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">All remote IP addresses automatically validated against VirusTotal &amp; AbuseIPDB.</p>
+    </div>
+</div>
+
+<!-- Live Socket Surveillance Register -->
+<div class="card" style="border-color: var(--accent-purple);">
+    <div class="card-header">
+        <h3>📡 Active Network Sockets &amp; Foreign Connection Radar</h3>
+        <button class="btn btn-purple" style="padding: 6px 12px; font-size: 0.8rem;" onclick="Section07Controller.loadConnections()">🔄 Refresh Radar</button>
+    </div>
+    <table class="soc-table">
+        <thead>
+            <tr>
+                <th>Protocol</th>
+                <th>Local Address &amp; Port</th>
+                <th>Remote Destination IP</th>
+                <th>Connection State</th>
+                <th>Process PID</th>
+                <th>Threat Defense Action</th>
+            </tr>
+        </thead>
+        <tbody id="sec07-connections-tbody">
+            <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">⌛ Scanning live network sockets from backend API...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

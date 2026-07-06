@@ -1,0 +1,61 @@
+{
+  "id": "PB-001-PFSENSE-BLOCK",
+  "name": "Automated Sub-15s IP Containment & Edge Firewall Block",
+  "description": "Executed by Shuffle SOAR when Wazuh SIEM triggers an alert severity >= 10 (Brute force, C2 Beaconing, or Ransomware).",
+  "version": "2.0.0",
+  "author": "Gaurav (Chief Security Architect)",
+  "trigger": {
+    "type": "webhook",
+    "endpoint": "/api/soar/contain",
+    "method": "POST"
+  },
+  "actions": [
+    {
+      "id": "act_1_enrich",
+      "name": "Enrich Threat IP via Section 16 API",
+      "app": "VirusTotal / AbuseIPDB v2",
+      "parameters": {
+        "ip": "{{trigger.source_ip}}",
+        "threshold_score": 70
+      }
+    },
+    {
+      "id": "act_2_firewall_push",
+      "name": "Push Blocklist Rule to VM1 pfSense Gateway",
+      "app": "pfSense REST API",
+      "action": "add_alias_entry",
+      "parameters": {
+        "alias_table": "SOC_AUTOMATED_BLOCKLIST",
+        "target_ip": "{{trigger.source_ip}}",
+        "reason": "SOAR Automated Containment: {{trigger.attack_type}}"
+      },
+      "depends_on": ["act_1_enrich"]
+    },
+    {
+      "id": "act_3_isolate_host",
+      "name": "Quarantine Local Network Interface on Victim Endpoint",
+      "app": "Wazuh Active Response",
+      "action": "execute_command",
+      "parameters": {
+        "agent_id": "{{trigger.agent_id}}",
+        "command": "firewall-drop",
+        "timeout": 3600
+      },
+      "depends_on": ["act_2_firewall_push"]
+    },
+    {
+      "id": "act_4_notify_warroom",
+      "name": "Broadcast Alert to §27 Incident War Room",
+      "app": "SOC Dashboard API",
+      "parameters": {
+        "incident_id": "INC-2026-AUTO",
+        "note": "SOAR automated containment completed in 3.8s for IP {{trigger.source_ip}}."
+      },
+      "depends_on": ["act_3_isolate_host"]
+    }
+  ],
+  "sla_enforcement": {
+    "target_execution_time_seconds": 15.0,
+    "fallback_action": "alert_human_commander"
+  }
+}

@@ -1,0 +1,27 @@
+title: Linux SSH Brute Force Attempt (MITRE T1110)
+id: 81293a31-b458-4a46-81a4-84d9f6764510
+status: production
+description: Detects multiple failed SSH login attempts from a single IP within a short timeframe.
+author: Enterprise SOC Lab
+date: 2026/07/04
+references:
+    - https://attack.mitre.org/techniques/T1110/
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        process: 'sshd'
+        message|contains:
+            - 'Failed password for'
+            - 'Invalid user'
+            - 'Connection closed by authenticating user'
+    timeframe: 60s
+    condition: selection | count(src_ip) > 5
+falsepositives:
+    - Administrator forgotten password
+level: critical
+tags:
+    - attack.initial_access
+    - attack.credential_access
+    - attack.t1110.001

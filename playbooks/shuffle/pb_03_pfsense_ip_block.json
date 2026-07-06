@@ -1,0 +1,44 @@
+{
+  "name": "PB-03 Sub-15s Automated IP Containment",
+  "description": "Receives Critical P1 alerts from Wazuh/SIEM, queries pfSense API to inject firewall deny rule, and closes case in TheHive.",
+  "version": "1.0.0",
+  "author": "SOC Engineering Team",
+  "triggers": [
+    {
+      "name": "Wazuh Alert Webhook",
+      "type": "WEBHOOK",
+      "endpoint": "/api/v1/hooks/webhook_01"
+    }
+  ],
+  "actions": [
+    {
+      "name": "Extract_Attacker_IP",
+      "app": "Tools",
+      "action": "parse_json",
+      "parameters": {"path": "alert.data.srcip"}
+    },
+    {
+      "name": "pfSense_Firewall_Block",
+      "app": "pfSense REST API",
+      "action": "add_firewall_rule",
+      "parameters": {
+        "interface": "WAN",
+        "type": "block",
+        "source": "$Extract_Attacker_IP",
+        "destination": "any",
+        "description": "Auto-blocked by Shuffle SOAR PB-03"
+      }
+    },
+    {
+      "name": "Update_TheHive_Case",
+      "app": "TheHive",
+      "action": "update_case",
+      "parameters": {
+        "case_id": "$alert.data.case_id",
+        "status": "Resolved",
+        "resolutionStatus": "TruePositive",
+        "summary": "Automated containment executed successfully via pfSense firewall."
+      }
+    }
+  ]
+}
